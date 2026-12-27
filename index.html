@@ -10,6 +10,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
 #money{left:max(12px,env(safe-area-inset-left));top:12px}
 #money b{display:block;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
 #bar{height:3px;border-radius:2px;background:rgba(255,255,255,.2);margin-top:5px;min-width:92px}#bar i{display:block;height:100%;border-radius:2px;background:#ffb43a;transition:width .25s ease-out}
+#goal{font-size:13px;opacity:.85}
+#over100{display:block;font-size:12px;margin-top:6px}#money.neg b{color:#ff8a7a}#money.neg{border-color:rgba(255,110,90,.6)}
 #carts{left:50%;transform:translateX(-50%);top:12px;text-align:center;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
 #pips{display:grid;grid-template-columns:repeat(20,6px);gap:3px;margin-top:6px}#pips i{height:3px;border-radius:2px;background:rgba(255,255,255,.25);transition:background .2s}#pips i.on{background:#ffb43a}
 button{font:600 13px/1 "Segoe UI",Roboto,sans-serif;min-height:44px;min-width:44px;padding:0;border:0;border-radius:10px;background:transparent;color:#fff;cursor:pointer;touch-action:manipulation;transition:background .15s,transform .12s ease-out}
@@ -37,15 +39,15 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 </style></head><body>
 <div id="stage">
 <canvas id="c" aria-label="A railway track crosses a wide gap between two rock cliffs. Build a bridge to hold it up."></canvas>
-<div class="hud" id="money" title="Money left"><b id="left"></b><div id="bar"><i></i></div></div>
+<div class="hud" id="money"><span id="goal"></span><b id="left"></b><div id="bar"><i></i></div><span id="over100" role="status" hidden>Over the limit: you can't pass</span></div>
 <div class="hud" id="carts" hidden><span id="over"></span><div id="pips"></div></div>
 <div class="hud" id="turn">Turn your phone sideways for more room.</div>
 <button type="button" id="go" aria-label="Test the bridge" title="Test"></button>
 <button type="button" id="fast" aria-label="Speed" title="Speed" hidden>1x</button>
 <div class="hud" id="tools">
-  <button type="button" class="mat" data-tool="wood" aria-pressed="false"><canvas class="sw" width="112" height="28"></canvas><b>Wood</b><small>$100 / m</small></button>
- <button type="button" class="mat" data-tool="steel" aria-pressed="true"><canvas class="sw" width="112" height="28"></canvas><b>Steel</b><small>$250 / m</small></button>
- <button type="button" class="mat" data-tool="cable" aria-pressed="false"><canvas class="sw" width="112" height="28"></canvas><b>Cable</b><small>$150 / m</small></button>
+  <button type="button" class="mat" data-tool="wood" aria-pressed="false"><canvas class="sw" width="112" height="28"></canvas><b>Wood</b><small>$150 / m</small></button>
+ <button type="button" class="mat" data-tool="steel" aria-pressed="true"><canvas class="sw" width="112" height="28"></canvas><b>Steel</b><small>$350 / m</small></button>
+ <button type="button" class="mat" data-tool="cable" aria-pressed="false"><canvas class="sw" width="112" height="28"></canvas><b>Cable</b><small>$200 / m</small></button>
  <button type="button" data-tool="delete" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg><b>Delete</b></button>
  <button type="button" id="undo"><svg viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a6 6 0 010 12h-3"/></svg><b>Undo</b></button>
  <button type="button" id="clear"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><b>Clear all</b></button>
@@ -57,12 +59,12 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 (()=>{
 const $=s=>document.querySelector(s),cv=$("#c");let g=cv.getContext("2d");
 /* Metres. The track is y=0 and down is positive. Forces are newtons, masses kilograms. */
-const HALF=20,LOW=6,WATER=9.5,NEAR=14.5,PIER=4,PANEL=4,BUDGET=75000,TAU=Math.PI*2;
+const HALF=20,LOW=6,WATER=9.5,NEAR=14.5,PIER=4,PANEL=4,BUDGET=63000,STEP=2500,STEPS=8,LIMIT=BUDGET+STEP*STEPS,TAU=Math.PI*2;
 /* price per metre, longest piece, mass per metre, stiffness, breaking force, and the length where pushing starts to buckle it */
 const MAT={
- wood :{price:100,max:10,kg:80, EA:17e6, S:4.5e5,Lc:6},
- steel:{price:250,max:10,kg:160,EA:42e6,S:1.3e6,Lc:8},
- cable:{price:150,max:20,kg:25, EA:160e6,S:2.6e6, Lc:0},
+ wood :{price:150,max:10,kg:80, EA:17e6, S:4.5e5,Lc:6},
+ steel:{price:350,max:10,kg:160,EA:42e6,S:1.3e6,Lc:8},
+ cable:{price:200,max:20,kg:25, EA:160e6,S:2.6e6, Lc:0},
  deck :{price:0,  max:99,kg:250,EA:32e6, S:9e5, Lc:8}};
 const anchors=[[-29,.5],[-HALF-2,0],[-HALF,0],[HALF,0],[HALF+2,0],[29,.5],[-HALF,LOW],[HALF,LOW],[-1,PIER],[1,PIER]].map(([x,y])=>({x,y,fixed:true}));
 let joints=[...anchors],beams=[],history=[];
@@ -211,6 +213,8 @@ function drawWorld(){const{wood,L,R:Rr,Bt,rect,W,H}=bg,w=Rr-L;
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),near=(a,b)=>dist(a,b)<.01;
 const cost=()=>beams.reduce((s,m)=>s+price(m.a,m.b,m.mat),0);
 const price=(a,b,mat)=>Math.round(dist(a,b)*MAT[mat].price);
+/* budgets come in steps: full marks up to BUDGET, one point less for each STEP past it, and no pass past LIMIT */
+const tier=c=>c<=BUDGET?0:Math.ceil((c-BUDGET)/STEP);
 const money=n=>(n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US");
 function nearestJoint(p,r=reach){let best=null,bd=r;for(const j of joints){const d=dist(j,p);if(d<bd){bd=d;best=j}}return best}
 /* Where an end lands: an existing joint, a new joint on the track, the invisible 1 m grid, or exactly here. */
@@ -233,7 +237,6 @@ function problem(a,b){if(dist(a,b)<.5)return"too short";
  if(tool==="cable"&&[a,b].some(p=>p.y>.01&&Math.abs(p.x)<HALF+1))return"cables go above the track";
  if(onTrack(a)&&onTrack(b))return"track is already there";
  if(a.joint&&b.joint&&beams.some(m=>(m.a===a.joint&&m.b===b.joint)||(m.a===b.joint&&m.b===a.joint)))return"already there";
- if(cost()+price(a,b,tool)>BUDGET)return"not enough money";
  return null}
 const save=()=>{history.push({joints:joints.slice(),beams:beams.slice()});broke=null};
 function addBeam(a,b){if(problem(a,b))return false;save();
@@ -316,8 +319,8 @@ function crash(S){const out=S.cars.filter(c=>c.fall&&!c.gone);for(const c of out
 
 const cl=v=>Math.max(0,Math.min(1,v));
 function score(S){const own=S.E.filter(e=>e.mat!=="deck"&&!e.bit),all=S.E.filter(e=>!e.bit),worst=S.first?1:Math.max(...all.map(e=>e.peak)),avg=own.length?own.reduce((s,e)=>s+e.peak,0)/own.length:0;
- const parts=[["Strength",35,cl((1-worst)/.45)],["Money saved",25,cl((BUDGET-cost())/(BUDGET*.4))],["Low sag",20,cl(1-(S.sag-.3)/1)],["Load shared",10,cl(avg/worst/.5)],["Steady",10,cl(1-(S.shake-.45)/2)]].map(([n,m,v])=>[n,m,Math.round(m*v)]);
- const total=parts.reduce((s,p)=>s+p[2],0);return{held:true,win:total>=70,total,parts,worst,sag:S.sag,shake:S.shake,cost:cost()}}
+ const parts=[["Strength",35,cl((1-worst)/.45)],["Money",25,cost()<=LIMIT?1-tier(cost())/25:0],["Low sag",20,cl(1-(S.sag-.3)/1)],["Load shared",10,cl(avg/worst/.5)],["Steady",10,cl(1-(S.shake-.45)/2)]].map(([n,m,v])=>[n,m,Math.round(m*v)]);
+ const total=parts.reduce((s,p)=>s+p[2],0);return{held:true,win:total>=70&&cost()<=LIMIT,overspent:cost()>LIMIT,total,parts,worst,sag:S.sag,shake:S.shake,cost:cost()}}
 
 /* ---------- drawing ---------- */
 function line(a,b,w,col){g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}
@@ -414,12 +417,12 @@ function draw(){
   if(cursor){const end=endFor(start,cursor),bad=problem(start,end);
    if(dist(start,end)>.05){piece(start,end,tool);if(bad){g.globalAlpha=.65;line(start,end,.24,"#ff4a3a");g.globalAlpha=1}
     dot(end,.14,bad?"#ff6b5e":"#fff");if(end.joint||end.deck){g.strokeStyle="#ffb43a";g.lineWidth=.1;g.beginPath();g.arc(end.x,end.y,.52,0,TAU);g.stroke()}
-    label=[end,money(price(start,end,tool)),dist(start,end).toFixed(1)+" m"+(bad?" · "+bad:end.max?" · longest":""),bad]}}}
+    label=[end,money(price(start,end,tool)),dist(start,end).toFixed(1)+" m"+(bad?" · "+bad:cost()<=LIMIT&&cost()+price(start,end,tool)>LIMIT?" · too much to pass":tier(cost()+price(start,end,tool))>tier(cost())?" · drops to "+(25-tier(cost()+price(start,end,tool)))+"/25":end.max?" · longest":""),bad]}}}
  if(label)tag(...label)}
 
 /* ---------- controls ---------- */
 const ICON={play:'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>',stop:'<svg viewBox="0 0 24 24"><path d="M7 7h10v10H7z"/></svg>'};
-function ui(){const c=cost();$("#left").textContent=money(BUDGET-c);$("#bar i").style.width=100*cl(1-c/BUDGET)+"%";
+function ui(){const c=cost();const k=Math.min(tier(c),STEPS),cap=BUDGET+k*STEP,bust=c>LIMIT;$("#goal").textContent="Budget for "+(25-k)+"/25";$("#goal").hidden=bust;$("#left").textContent=money(cap-c)+(bust?"":" left");$("#over100").hidden=!bust;$("#money").classList.toggle("neg",bust);$("#bar i").style.width=100*cl(k?(cap-c)/STEP:1-c/BUDGET)+"%";
  $("#tools").hidden=!!sim;$("#carts").hidden=!sim;$("#fast").hidden=!sim;$("#money").hidden=!!sim;$("#go").innerHTML=sim?ICON.stop:ICON.play;$("#go").setAttribute("aria-label",sim?"Stop the test":"Test the bridge");$("#go").title=sim?"Stop":"Test";$("#end").hidden=!(sim&&sim.shown)}
 function pips(){$("#over").textContent=sim.over+" / 20";[...$("#pips").children].forEach((e,i)=>e.className=i<sim.over?"on":"")}
 const at=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left-ox)/scale,y:(e.clientY-r.top-oy)/scale}};
@@ -447,9 +450,9 @@ const stop=()=>{broke=sim&&sim.first?sim.first.src:null;sim=null;redo()};
 $("#go").onclick=()=>{if(sim){stop();return}cancel();sim=makeSim();pips();ui()};
 $("#back").onclick=stop;
 $("#fast").onclick=()=>{speed=speed===1?3:1;$("#fast").textContent=speed+"x"};
-function finish(){const r=sim.done;sim.shown=true;$("#et").textContent=!r.held?"It collapsed":r.win?"Passed: "+r.total+"%":"Held, but only "+r.total+"%";
+function finish(){const r=sim.done;sim.shown=true;$("#et").textContent=!r.held?"It collapsed":r.win?"Passed: "+r.total+"%":r.overspent?"Over budget":"Held, but only "+r.total+"%";
  const what={wood:"a wood beam",steel:"a steel beam",cable:"a cable",deck:"the track"};
- $("#em").textContent=!r.held?(sim.first?"First to go was "+what[sim.first.mat]+". It's marked red.":"The track got too steep."):r.win?"All 20 carts made it.":"All 20 carts made it. You need 70% to pass.";
+ $("#em").textContent=!r.held?(sim.first?"First to go was "+what[sim.first.mat]+". It's marked red.":"The track got too steep."):r.win?"All 20 carts made it.":r.overspent?"All 20 carts made it, but you spent "+money(r.cost-LIMIT)+" too much. Trim it back to pass.":"All 20 carts made it. You need 70% to pass.";
  $("#rows").innerHTML=r.parts.map(p=>`<div class="r"><span>${p[0]}<em>${p[2]} / ${p[1]}</em></span><i><b style="width:${100*p[2]/p[1]}%"></b></i></div>`).join("");ui()}
 const S0=S=>S.v>.5;let last=0;const still=matchMedia("(prefers-reduced-motion: reduce)");
 function loop(t){const dt=last?Math.min(.05,(t-last)/1000):0;last=t;if(!still.matches)T+=dt;
