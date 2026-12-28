@@ -459,8 +459,13 @@ function clips(a,b){if([a,b].some(p=>!fixedAt(p)&&depth(p.x,p.y)>GRAZE))return t
  for(let i=1;i<n;i++)if(depth(a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n)>lim&&++hits>2)return true;return false}
 /* an arch beam bulges upward between its two ends and is built from short stiff lengths */
 /* which way a new arch curves: under hangs below its two ends, over rises above them */
-let archDown=false;const curved=(o,f)=>{const was=archDown;archDown=!!o.down;try{return f()}finally{archDown=was}};
-function archPoints(a,b){const rise=(archDown?-.2:.2)*dist(a,b),p=[];for(let i=0;i<=ARCH_N;i++){const u=i/ARCH_N;p.push({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u-4*rise*u*(1-u)})}return p}
+/* an arch curves to the side you build it on: above the track it goes over, below it goes under. Swing the pointer well to one
+   side while dragging and it curves that way instead. archDown is only set for copies and test bridges */
+let archDown=null,trail=[];
+function autoDown(a,b){let far=0;if(Math.abs(b.x-a.x)>1)for(const p of trail){const u=(p.x-a.x)/(b.x-a.x);if(u>.05&&u<.95){const d=p.y-(a.y+(b.y-a.y)*u);if(Math.abs(d)>Math.abs(far))far=d}}
+ if(Math.abs(far)>1.5)return far>0;const y=(a.y+b.y)/2;return Math.abs(y)>.01?y>0:!!PLAY.under}
+const curved=(o,f)=>{const was=archDown;archDown=!!o.down;try{return f()}finally{archDown=was}};
+function archPoints(a,b){const rise=((archDown===null?autoDown(a,b):archDown)?-.2:.2)*dist(a,b),p=[];for(let i=0;i<=ARCH_N;i++){const u=i/ARCH_N;p.push({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u-4*rise*u*(1-u)})}return p}
 const archSegs=(a,b)=>{const p=archPoints(a,b);return p.slice(1).map((q,i)=>[p[i],q])};
 const valueOf=(a,b,mat)=>mat==="arch"?archSegs(a,b).reduce((s,[p,q])=>s+price(p,q,mat),0):price(a,b,mat);
 /* a map can have its own rule: only these materials or none of those, nothing below or above the track, a limit on pieces or on their length */
@@ -1852,7 +1857,7 @@ cv.addEventListener("pointermove",e=>{if(held&&Math.hypot(e.clientX-held.x,e.cli
 cv.addEventListener("pointerdown",e=>{letGo();if(sim||!e.isPrimary)return;
  if(e.button===2){reach=Math.max(.35,Math.min(14/scale,1.2));cancel();removeAt(at(e));redo();return}
  if(e.button>0)return;
- pointer=e.pointerType;reach=Math.max(.35,Math.min((pointer==="mouse"?14:26)/scale,1.2));const p=at(e);cursor=p;
+ if(!start)trail=[];pointer=e.pointerType;reach=Math.max(.35,Math.min((pointer==="mouse"?14:26)/scale,1.2));const p=at(e);cursor=p;
  if(tool==="delete"){removeAt(p);redo();return}
  if(tool==="copy"){try{cv.setPointerCapture(e.pointerId)}catch{}down={copy:true,x:e.clientX,y:e.clientY};if(!clip)sel={a:p,b:p};redo();return}
  if(tool==="pier"){try{cv.setPointerCapture(e.pointerId)}catch{}down={pier:true,x:e.clientX,y:e.clientY};if(pickPier(p)){held={x:e.clientX,y:e.clientY};hold_=setTimeout(()=>{if(!held)return;down=null;removeAt(p);redo()},480)}redo();return}
@@ -1861,7 +1866,7 @@ cv.addEventListener("pointerdown",e=>{letGo();if(sim||!e.isPrimary)return;
  if(!start){const q=place(p);if(q.joint||q.deck){start=q;down.fresh=true}else{down=null;if(view.z>1)grabbed=e.pointerId}}
  if(pick(p)>=0&&!(start&&start.joint)){held={x:e.clientX,y:e.clientY};hold_=setTimeout(()=>{if(!held||pinching)return;cancel();grabbed=null;removeAt(p);navigator.vibrate&&navigator.vibrate(20);redo()},480)}
  redo()});
-cv.addEventListener("pointermove",e=>{if(!e.isPrimary||sim)return;cursor=at(e);if(sel)sel.b=cursor;cv.style.cursor=tool==="delete"?"pointer":"crosshair";if(start||tool==="delete"||tool==="pier"||tool==="copy")draw()});
+cv.addEventListener("pointermove",e=>{if(!e.isPrimary||sim)return;cursor=at(e);if(start&&tool==="arch"&&trail.length<600)trail.push(cursor);if(sel)sel.b=cursor;cv.style.cursor=tool==="delete"?"pointer":"crosshair";if(start||tool==="delete"||tool==="pier"||tool==="copy")draw()});
 cv.addEventListener("pointerup",e=>{if(sim||!e.isPrimary||!down)return;
  if(down.copy){if(sel){sel.b=at(e);select()}else if(clip)paste(at(e));down=null;if(e.pointerType!=="mouse")cursor=null;redo();return}
  if(down.pier){addPier(pierSpot(at(e)));down=null;if(e.pointerType!=="mouse")cursor=null;redo();return}
@@ -1873,8 +1878,8 @@ cv.addEventListener("pointerup",e=>{if(sim||!e.isPrimary||!down)return;
 cv.addEventListener("pointerleave",()=>{if(!down&&!start)cursor=null});
 cv.addEventListener("pointercancel",()=>{cancel();cursor=null;draw()});
 /* while Arch is picked its button says which way it curves. Tapping it again swaps */
-function archFace(){const b=$('[data-tool="arch"]'),on=tool==="arch";b.querySelector("b").textContent=on?(archDown?"Under":"Over"):"Arch";b.querySelector("canvas").style.transform=on&&archDown?"scaleY(-1)":"";b.title=on?"Arch curving "+(archDown?"under":"over")+". Tap again to swap":"Arch beam: drag between two points"}
-document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{sfx.tick();if(b.dataset.tool==="arch")archDown=tool!=="arch"||!archDown;tool=b.dataset.tool;cancel();clipDrop();document.querySelectorAll("[data-tool]").forEach(o=>o.setAttribute("aria-pressed",o===b));archFace();redo()});
+function archFace(){const b=$('[data-tool="arch"]'),on=tool==="arch";b.title="Arch beam: curves over above the track, under below it"}
+document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{sfx.tick();tool=b.dataset.tool;cancel();clipDrop();document.querySelectorAll("[data-tool]").forEach(o=>o.setAttribute("aria-pressed",o===b));archFace();redo()});
 const SAMPLE={all:"horn",train:"tracksnew",idle:"idle1",horn:"horn",strain:"steelstrain",breaks:"breaksteel",wreck:"wreck2",build:"placesteel"};
 /* letting go of a slider plays a short taste of it */
 function taste(k){if(!audio())return;const n=SAMPLE[k],l=takes(n);if(!l.length)return;const s=AC.createBufferSource(),v=AC.createGain();s.buffer=l[0];v.gain.value={track:.45,train:.18,idle:.34,strain:.45,breaks:.7,build:.3}[k]||.5;s.connect(v);v.connect(k==="all"?master:bus[k==="track"?"train":k]);s.start();s.stop(AC.currentTime+1.4)}
