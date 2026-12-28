@@ -73,7 +73,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 <div id="stage">
 <canvas id="c" aria-label="A railway track crosses a wide gap between two rock cliffs. Build a bridge to hold it up."></canvas>
 <div class="hud" id="rule" role="note" hidden></div>
-<div class="hud" id="money"><span id="goal"></span><b id="left"></b><div id="bar"><i></i></div><span id="over100" role="status" hidden>Over the limit: you can't pass</span></div>
+<div class="hud" id="money"><span id="goal"></span><b id="left"></b><div id="bar"><i></i></div><span id="over100" role="status" hidden>Over the budget: you can't pass</span></div>
 <div class="hud" id="carts" hidden><span id="over"></span><div id="pips"></div></div>
 <div class="hud" id="turn">Turn your phone sideways for more room.</div>
 <button type="button" id="go" aria-label="Test the bridge" title="Test"></button>
@@ -117,7 +117,7 @@ const $=s=>document.querySelector(s),cv=$("#c");let g=cv.getContext("2d");
 /* which map: ?map=3 in the address, or the last one picked. Map 1 is built into this file. The others come from reference/maps, put here by its build.js */
 /* MAP LIST BEGIN */
 const MAPS=[
-/* 1 */["Miller's Brook",{s:2,no:["Wood only"],haz:[],w:16,deep:7.9,view:[8,.1,46],pool:6.9,g:[[1.1,0],[1.6,.8],[1.7,1.5],[3.4,1.9],[3.7,3.2],[3.0,4.6],[3.9,6],[5.4,7.3],[7.6,7.8],[9.6,7.6],[11.1,6.6],[11.9,5.2],[11.0,3.5],[11,2.1],[12.9,1.8],[14.2,1.2],[14.8,0]],a:[[2,2.5],[12.5,2.5]],kind:"Wood frame",play:{only:["wood"],why:"The sawmill is the only shop in town",budget:9000,step:1000,wagons:6,tons:20,piers:0,view:[8,.3,47]},train:.8,
+/* 1 */["Miller's Brook",{s:2,no:["Wood only"],haz:[],w:16,deep:7.9,view:[8,.1,46],pool:6.9,g:[[1.1,0],[1.6,.8],[1.7,1.5],[3.4,1.9],[3.7,3.2],[3.0,4.6],[3.9,6],[5.4,7.3],[7.6,7.8],[9.6,7.6],[11.1,6.6],[11.9,5.2],[11.0,3.5],[11,2.1],[12.9,1.8],[14.2,1.2],[14.8,0]],a:[[2,3],[12,3]],kind:"Wood frame",play:{only:["wood"],why:"The sawmill is the only shop in town",budget:8500,wagons:6,tons:20,piers:0,view:[8,.3,47]},train:.8,
  vista:{hz:3.7,amp:.9,sun:[9,-7.5],sunc:[1.22,1.14,.96],skyc:[.36,.45,.52],haze:[.74,.82,.86],haze1:[.60,.73,.85],water:[[.10,.24,.22],[.025,.09,.09]],
   land:{am:[.030,.060,.085,.060],of:[2.3,7.7,.04,.72],line:1.6,snow:0,dens:.050,r:[[.27,.27,.25],[.45,.44,.38],[.36,.32,.25]],scr:[.47,.46,.36],t:[[.040,.075,.030],[.13,.21,.070],[.17,.24,.085]],d:[[.27,.34,.11],[.42,.45,.18]]},
   bands:[{k:["oak","alder","oak"],rise:[.9,2.6,2.0,1.5],rows:13,tall:1.25,floor:[.10,.16,.06],haze:.42}],
@@ -126,8 +126,8 @@ const MAPS=[
   turf:{fill:["#66803a","#3f5527","#262a18"],blade:["#4f7030","#7a9a45","#9fae5a","#3a5526"],h:1.25},
   ledge:["grass","flower","bush","fern","bush"],thick:.24,lsize:.62,heaps:[[4.2,6.4,11,.14,.46],[9,11.4,10,.14,.5],[5.4,9.8,8,.10,.24]],
   wood:[[2,1.6,3.2,.55,.75,1.5,["oak","alder"]],[1,3,5.5,.55,.80,3.0,["oak","alder","oak"]],[0,4.5,8,.55,.78,5.5,["oak","alder"]]]},
- try:[[0,0,4,-4,'wood'],[4,-4,8,-4,'wood'],[8,-4,12,-4,'wood'],[12,-4,16,0,'wood'],[4,-4,4,0,'wood'],[12,-4,12,0,'wood'],[8,-4,8,0,'wood'],[4,0,8,-4,'wood'],[12,0,8,-4,'wood'],[2,2.5,4,0,'wood'],[12.5,2.5,12,0,'wood']]},"Start here. A brook you could nearly jump, and only one material to learn: wood."],
-/* 2 */["Dry Wash",{s:3,no:["Nothing above the track"],haz:["Sandstorms"],w:20,deep:9.2,view:[10,1,54],g:[[1,0],[1.5,1.3],[1.6,2.8],[1.1,4.4],[1.7,6.4],[2.6,8.1],[4,8.9],[5.6,9],[6.6,8.3],[7.3,6.6],[7.1,4.9],[7.6,3.3],[8.3,2.6],[11.6,2.6],[12.4,3.4],[12.3,5.2],[13,7.2],[14,8.6],[15.2,8.8],[16.2,7.6],[16.5,5.6],[15.8,4],[15.9,2.7],[17.8,2.2],[18.7,1.2],[19,0]],a:[[.5,2.5],[17,2.5],[9,3],[11,3]],kind:"Props off a rock",play:{under:1,why:"Sandstorms flatten anything tall",budget:8000,step:800,wagons:8,tons:24,piers:0,view:[10,1.3,55]},train:.7,
+ try:[[0,0,4,-4,'wood'],[4,-4,8,-4,'wood'],[8,-4,12,-4,'wood'],[12,-4,16,0,'wood'],[4,-4,4,0,'wood'],[12,-4,12,0,'wood'],[8,-4,8,0,'wood'],[4,0,8,-4,'wood'],[12,0,8,-4,'wood'],[2,3,4,0,'wood'],[12,3,12,0,'wood']]},"Start here. A brook you could nearly jump, and only one material to learn: wood."],
+/* 2 */["Dry Wash",{s:3,no:["Nothing above the track"],haz:["Sandstorms"],w:20,deep:9.2,view:[10,1,54],g:[[1,0],[1.5,1.3],[1.6,2.8],[1.1,4.4],[1.7,6.4],[2.6,8.1],[4,8.9],[5.6,9],[6.6,8.3],[7.3,6.6],[7.1,4.9],[7.6,3.3],[8.3,2.6],[11.6,2.6],[12.4,3.4],[12.3,5.2],[13,7.2],[14,8.6],[15.2,8.8],[16.2,7.6],[16.5,5.6],[15.8,4],[15.9,2.7],[17.8,2.2],[18.7,1.2],[19,0]],a:[[1,3],[17,3],[9,3],[11,3]],kind:"Props off a rock",play:{under:1,why:"Sandstorms flatten anything tall",budget:8500,wagons:8,tons:24,piers:0,view:[10,1.3,55]},train:.7,
  vista:{hz:5.0,amp:1.0,sun:[14,-8],haze:[.90,.80,.70],haze1:[.70,.72,.80],sunc:[1.65,1.42,1.12],
   land:{kind:1,am:[.030,.060,.29,.085],of:[7.7,31.2,.02,1.2],snow:0,dens:.040,r:[[.46,.20,.115],[.66,.36,.22],[.78,.56,.40]],scr:[.66,.42,.27],t:[[.12,.13,.07],[.22,.23,.12]],d:[[.4,.3,.2],[.5,.4,.25]]},
   bands:[{k:["juniper","sage","juniper"],rise:[.1,.8,.6,.5],rows:5,tall:.42,gap:1.9,floor:[.56,.36,.23],haze:.45}],
@@ -136,14 +136,14 @@ const MAPS=[
   turf:{fill:["#c08a5a","#8d5a38","#4a2a1a"],blade:["#c49a62","#a8763f","#8a8250","#d8b27a"],h:.7},
   ledge:["sage","gold","rabbit"],thick:.045,lsize:.65,heaps:[[1.8,7,16,.12,.5],[12.6,16.4,14,.12,.5]],
   wood:[[2,5,10,.35,.62,3.5,["saguaro","juniper"]],[1,7,14,.55,.85,4.5,["saguaro","saguaro","juniper"]],[0,3.2,6,.55,.95,2.6,["sage","rabbit","sage"]]]},
- try:[[9,3,4,0,'steel'],[9,3,8,0,'steel'],[11,3,12,0,'steel'],[11,3,16,0,'steel'],[.5,2.5,4,0,'wood'],[17,2.5,16,0,'wood']]},"Sandstorms flatten anything tall out here. Everything has to go underneath."],
-/* 3 */["Emberfall",{s:4,no:["No wood"],haz:["Lava","Volcano"],w:32,t:"lava",deep:14,view:[16,-.6,70],pool:6.4,lava:6.4,sky:1,g:[[1,0],[1.7,1.6],[1.1,3.6],[2.3,5.2],[2.1,7.2],[3.2,11],[5.6,14],[7.4,11],[8.1,7.4],[8.7,5.4],[11.6,5.2],[12.3,7.4],[13,11],[16,14],[18.7,11],[19.5,7.4],[20.2,5.3],[23.2,5.3],[23.9,7.4],[24.6,11],[27,14],[29.4,11],[30.1,7.2],[29.5,5.2],[31,3.4],[30.4,1.5],[31,0]],a:[[10.2,5.4],[21.8,5.4]],kind:"Steel legs on cooled rock",play:{ban:["wood"],why:"Wood catches fire here",budget:34000,step:2000,wagons:9,tons:26,piers:0,view:[16,-.4,71]},train:.66,
+ try:[[9,3,4,0,'steel'],[9,3,8,0,'steel'],[11,3,12,0,'steel'],[11,3,16,0,'steel'],[1,3,4,0,'wood'],[17,3,16,0,'wood']]},"Sandstorms flatten anything tall out here. Everything has to go underneath."],
+/* 3 */["Emberfall",{s:4,no:["No wood"],haz:["Lava","Volcano"],w:32,t:"lava",deep:14,view:[16,-.6,70],pool:6,lava:6,sky:1,g:[[1,0],[1.7,1.6],[1.1,3.6],[2.3,5.2],[2.1,7.2],[3.2,11],[5.6,14],[7.4,11],[8.1,7.4],[8.7,5.4],[11.6,5.2],[12.3,7.4],[13,11],[16,14],[18.7,11],[19.5,7.4],[20.2,5.3],[23.2,5.3],[23.9,7.4],[24.6,11],[27,14],[29.4,11],[30.1,7.2],[29.5,5.2],[31,3.4],[30.4,1.5],[31,0]],a:[[10,5],[22,5]],kind:"Steel legs on cooled rock",play:{ban:["wood"],why:"Wood catches fire here",budget:22000,wagons:9,tons:26,piers:0,view:[16,-.4,71]},train:.66,
  lavafalls:[[5.4,-.6,4.75,1.0]],
  vista:{open:1,hz:3.8,amp:.95,ash:1,look:"lava",ld:{kind:2,of:[17.3,6.1,.05,.95],am:[.040,.080,.125,.075],dens:.034,cone:[11.5,23,14.2,17]},plume:[13.5,12.7,24],bands:[],gorge:[],low:[],wood:[],
   mid:[{p:[[-8,-3.4],[-3,-2.6],[.5,-1.9],[4.4,-1.2],[6.6,1.6],[8.4,3.2],[9.8,4.8]],y:4.75,s:2.6,haze:.10,top:-99,k:null,amp:.7,stones:14},{p:[[23.6,4.8],[25.4,3.4],[27.6,2.0],[30,1.0],[34,.6],[42,-.6]],y:4.75,s:2.6,haze:.10,top:-99,k:null,amp:.7,stones:12}],
-  heaps:[[1.4,3.4,7,.12,.4,6.3],[7.6,9,6,.12,.36,6.3],[11.6,12.9,6,.12,.36,6.3],[19.2,20.5,6,.12,.36,6.3],[23.2,24.4,6,.12,.36,6.3],[28.9,30.6,7,.12,.4,6.3]]},
- try:[[10.2,5.4,4,0,'steel'],[10.2,5.4,8,0,'steel'],[10.2,5.4,12,0,'steel'],[10.2,5.4,16,0,'steel'],[21.8,5.4,16,0,'steel'],[21.8,5.4,20,0,'steel'],[21.8,5.4,24,0,'steel'],[21.8,5.4,28,0,'steel']]},"Wood catches fire over the lava. Use steel, and stand on the two cooled rocks."],
-/* 4 */["Fern Hollow",{s:6,no:["No piece longer than 6 m"],haz:["Heavy rain"],w:36,deep:26,view:[18,8.6,82],pool:23.6,weather:1,g:[[1,0],[1.3,1.8],[3,3.4],[3.6,5.6],[5,7.4],[7.4,8.2],[7.7,10],[8.6,12.6],[10.6,14.6],[10.9,17],[12.2,20],[13.2,23],[15.2,24.8],[18.4,25.4],[21.4,24.9],[23,22.6],[23.6,19.4],[26,16.8],[26.3,13.4],[27.9,11],[28.2,8.4],[30.8,7.4],[32.3,5.4],[32.6,3.4],[34.6,1.8],[35,0]],a:[[6,8.5],[29.5,8.5]],kind:"Steel arch below the track",play:{long:6.1,why:"Long pieces won't fit through the jungle",budget:38000,step:2000,wagons:11,tons:32,piers:0,view:[18,9.4,84]},train:.72,
+  heaps:[[1.4,3.4,7,.12,.4,5.9],[7.6,9,6,.12,.36,5.9],[11.6,12.9,6,.12,.36,5.9],[19.2,20.5,6,.12,.36,5.9],[23.2,24.4,6,.12,.36,5.9],[28.9,30.6,7,.12,.4,5.9]]},
+ try:[[10,5,4,0,'steel'],[10,5,8,0,'steel'],[10,5,12,0,'steel'],[10,5,16,0,'steel'],[22,5,16,0,'steel'],[22,5,20,0,'steel'],[22,5,24,0,'steel'],[22,5,28,0,'steel']]},"Wood catches fire over the lava. Use steel, and stand on the two cooled rocks."],
+/* 4 */["Fern Hollow",{s:6,no:["No piece longer than 6 m"],haz:["Heavy rain"],w:36,deep:26,view:[18,8.6,82],pool:23.6,weather:1,g:[[1,0],[1.3,1.8],[3,3.4],[3.6,5.6],[5,7.4],[7.4,8.2],[7.7,10],[8.6,12.6],[10.6,14.6],[10.9,17],[12.2,20],[13.2,23],[15.2,24.8],[18.4,25.4],[21.4,24.9],[23,22.6],[23.6,19.4],[26,16.8],[26.3,13.4],[27.9,11],[28.2,8.4],[30.8,7.4],[32.3,5.4],[32.6,3.4],[34.6,1.8],[35,0]],a:[[6,8],[30,8]],kind:"Steel arch below the track",play:{long:6.1,why:"Long pieces won't fit through the jungle",budget:46000,wagons:11,tons:32,piers:0,view:[18,9.4,84]},train:.72,
  falls:[[21.2,4.6,16.5,1.9]],fog:[{y:14.5,h:3.4,d:.42,e:2.4,c:[.95,.98,.97]}],
  vista:{hz:14.6,amp:1.5,sun:[8,-8],pale:.07,haze:[.80,.88,.87],haze1:[.70,.82,.86],water:[[.10,.27,.23],[.02,.10,.09]],sunc:[1.45,1.36,1.12],skyc:[.50,.60,.62],
   land:{am:[.075,.130,.165,.110],of:[3.7,12.3,.02,.80],line:3,snow:0,dens:.075,r:[[.24,.26,.23],[.42,.43,.37],[.30,.30,.22]],scr:[.34,.38,.24],t:[[.030,.075,.035],[.10,.20,.060],[.16,.26,.075]],d:[[.18,.28,.09],[.26,.36,.13]]},
@@ -154,17 +154,18 @@ const MAPS=[
   turf:{fill:["#3f7a34","#2a5226","#1a2616"],blade:["#357a2c","#5a9a3c","#86b850","#255a22"],h:1.4},
   ledge:["fern","fern","treefern","fern","bush"],thick:.17,lsize:.9,heaps:[[12.6,15.8,14,.25,.8],[20.6,23.4,12,.25,.8]],
   wood:[[2,2.4,4.6,.95,1.25,1.4,["oak","palm","oak"]],[1,3,5.5,.75,1.05,2.6,["palm","treefern","palm","oak"]],[0,4,8,.75,1.05,3.4,["treefern","palm","treefern"]]]},
- try:[[6,8.5,10,4,'girder'],[10,4,14,2.4,'girder'],[14,2.4,18,2,'girder'],[18,2,22,2.4,'girder'],[22,2.4,26,4,'girder'],[26,4,29.5,8.5,'girder'],[10,4,8,0,'steel'],[10,4,12,0,'steel'],[14,2.4,12,0,'steel'],[14,2.4,16,0,'steel'],[18,2,16,0,'steel'],[18,2,20,0,'steel'],[22,2.4,20,0,'steel'],[22,2.4,24,0,'steel'],[26,4,24,0,'steel'],[26,4,28,0,'steel'],[6,8.5,5,4,'steel'],[5,4,4,0,'steel'],[5,4,8,0,'steel'],[5,4,10,4,'steel'],[29.5,8.5,31,4,'steel'],[31,4,32,0,'steel'],[31,4,28,0,'steel'],[31,4,26,4,'steel']]},"The jungle track is too twisty for long loads. Build it from short pieces."],
-/* 5 */["Cloud Pass",{s:7,no:["Nothing below the track","Only cables over the gap"],haz:["Fog"],w:36,t:"alp",deep:30,view:[18,-3.4,74],pool:5.6,cloud:5.6,g:[[1,0],[1.6,1.7],[.9,4],[2.2,6.4],[1.6,9],[3,16],[6,30],[30,30],[33,16],[34.4,9],[33.8,6.4],[35.1,4],[34.4,1.7],[35,0]],a:[],kind:"Suspension bridge",play:{above:1,hang:1,why:"Fog hides the bottom",budget:52000,step:2500,wagons:7,tons:14,piers:0,view:[18,-3,75]},train:.62,
+ try:[[6,8,10,4,'girder'],[10,4,14,2.4,'girder'],[14,2.4,18,2,'girder'],[18,2,22,2.4,'girder'],[22,2.4,26,4,'girder'],[26,4,30,8,'girder'],[10,4,8,0,'steel'],[10,4,12,0,'steel'],[14,2.4,12,0,'steel'],[14,2.4,16,0,'steel'],[18,2,16,0,'steel'],[18,2,20,0,'steel'],[22,2.4,20,0,'steel'],[22,2.4,24,0,'steel'],[26,4,24,0,'steel'],[26,4,28,0,'steel'],[6,8,5,4,'steel'],[5,4,4,0,'steel'],[5,4,8,0,'steel'],[5,4,10,4,'steel'],[30,8,31,4,'steel'],[31,4,32,0,'steel'],[31,4,28,0,'steel'],[31,4,26,4,'steel']]},"The jungle track is too twisty for long loads. Build it from short pieces."],
+/* 5 */["Cloud Pass",{s:7,no:["Nothing below the track","Only cables over the gap"],haz:["Fog"],w:36,t:"alp",deep:30,view:[18,-3.4,74],pool:5.6,cloud:5.6,g:[[1,0],[1.6,1.7],[.9,4],[2.2,6.4],[1.6,9],[3,16],[6,30],[30,30],[33,16],[34.4,9],[33.8,6.4],[35.1,4],[34.4,1.7],[35,0]],a:[],kind:"Cables from two towers",play:{above:1,hang:1,why:"Fog hides the bottom",budget:63000,wagons:7,tons:14,piers:0,view:[18,-3,75]},train:.62,
  vista:{open:1,hz:2.0,amp:1.2,sun:[13,-8.5],look:"alp",ld:{of:[9.4,21.7,.02,1],line:.30},bands:[],gorge:[],haze:[.80,.87,.93],haze1:[.60,.73,.88],stacks:[[-6,16,8,3.2],[44,20,10,3.8],[14,9,3.2,5],[29,12,4.4,6.5]],k:["pine"],low:[],
   wood:[[2,1.8,3.6,.55,.85,2.0,["pine"]],[1,2.8,5.4,.6,.95,3.4,["pine"]],[0,4,7.5,.65,1,5,["pine"]]]},
- try:[[0,0,0,-5,'girder'],[0,-5,0,-10,'girder'],[-2,0,-1,-5,'girder'],[-1,-5,0,-10,'girder'],[0,-5,-1,-5,'steel'],[0,0,-1,-5,'girder'],[0,-10,-9,0.5,'cable'],[36,0,36,-5,'girder'],[36,-5,36,-10,'girder'],[38,0,37,-5,'girder'],[37,-5,36,-10,'girder'],[36,-5,37,-5,'steel'],[36,0,37,-5,'girder'],[36,-10,45,0.5,'cable'],[0,-10,4,-6.64,'cable'],[4,-6.64,8,-4.12,'cable'],[8,-4.12,12,-2.44,'cable'],[12,-2.44,16,-1.6,'cable'],[16,-1.6,20,-1.6,'cable'],[20,-1.6,24,-2.44,'cable'],[24,-2.44,28,-4.12,'cable'],[28,-4.12,32,-6.64,'cable'],[32,-6.64,36,-10,'cable'],[4,-6.64,4,0,'cable'],[8,-4.12,8,0,'cable'],[12,-2.44,12,0,'cable'],[16,-1.6,16,0,'cable'],[20,-1.6,20,0,'cable'],[24,-2.44,24,0,'cable'],[28,-4.12,28,0,'cable'],[32,-6.64,32,0,'cable']]
+ try:[[0,0,0,-5,'girder'],[0,-5,0,-10,'girder'],[-2,0,-1,-5,'girder'],[-1,-5,0,-10,'girder'],[0,-5,-1,-5,'steel'],[0,0,-1,-5,'girder'],[0,-10,-9,1,'cable'],[36,0,36,-5,'girder'],[36,-5,36,-10,'girder'],[38,0,37,-5,'girder'],[37,-5,36,-10,'girder'],[36,-5,37,-5,'steel'],[36,0,37,-5,'girder'],[36,-10,45,1,'cable'],[0,-10,4,0,'cable'],[0,-10,8,0,'cable'],[0,-10,12,0,'cable'],[0,-10,16,0,'cable'],[36,-10,20,0,'cable'],[36,-10,24,0,'cable'],[36,-10,28,0,'cable'],[36,-10,32,0,'cable']]
 },"You can't see the bottom, so nothing can stand on it. Hang the track from cables."],];
 /* MAP LIST END */
 /* The Lake is built into this file (M_ is null for it). The rest come from the MAP LIST. LAKE is its number in the list players see */
 const LAKE=6,WHICH=(()=>{let v=null;try{v=new URLSearchParams(location.search).get("map")||sessionStorage.getItem("hc-map")||localStorage.getItem("hc-map")}catch{}v=+v;return v>=1&&v<=MAPS.length+1?Math.floor(v):1})(),M_=WHICH===LAKE?null:MAPS[WHICH-(WHICH>LAKE?2:1)][1],PLAY=M_?M_.play:{};
 /* NEAR is the waterline. A dry map has none. LOW, WATER and PIER belong to map 1's cliffs, lake and pylon */
-const HALF=M_?M_.w/2:20,LOW=6,WATER=9.5,NEAR=M_?(M_.pool??1e3):14.5,PIER=M_?1e3:7.3,PANEL=4,BUDGET=PLAY.budget||63000,STEP=PLAY.step||2500,STEPS=8,TAU=Math.PI*2,WAG0=PLAY.wagons||15,DEEPEST=M_?Math.max(...M_.g.map(p=>p[1])):NEAR;const LIMIT=BUDGET+STEP*STEPS;
+const HALF=M_?M_.w/2:20,LOW=6,WATER=9.5,NEAR=M_?(M_.pool??1e3):14.5,PIER=M_?1e3:7,PANEL=4,BUDGET=PLAY.budget||75000,TAU=Math.PI*2,WAG0=PLAY.wagons||15,DEEPEST=M_?Math.max(...M_.g.map(p=>p[1])):NEAR;/* the budget is a hard limit. free is only on while a test bridge is being loaded from the debug menu */
+let free=false;
 /* debug menu: settings for testing, back to normal on every reload */
 const DBG0={speed:1,weight:1,time:1,train:0,wind:0,quake:0,nums:false,long:false,sky:M_&&M_.sky||0,weather:M_&&M_.weather||0},dbg={...DBG0};let recalled=false;
 /* price per metre, longest piece, mass per metre, stiffness, breaking force, and the length where pushing starts to buckle it */
@@ -177,10 +178,10 @@ const MAT={
  arch :{price:450,max:22,kg:170,EA:70e6,S:1.6e6,Lc:14},
  deck :{price:0,  max:99,kg:250,EA:32e6, S:9e5, Lc:8}};
 const PULL={cable:1,rod:1},ARCH_N=6,PIER_PRICE=1000,PIER_MAX=M_?PLAY.piers:2;let archId=0;
-const anchors=(M_?[[-HALF-9,.5],[-HALF-2,0],[-HALF,0],[HALF,0],[HALF+2,0],[HALF+9,.5],...M_.a.map(([a,b,c])=>a==="l"?[c-HALF,b]:a==="r"?[HALF-c,b]:[a-HALF,b])]:[[-29,.5],[-HALF-2,0],[-HALF,0],[HALF,0],[HALF+2,0],[29,.5],[-HALF,LOW],[HALF,LOW],[-1,PIER],[1,PIER]]).map(([x,y])=>({x,y,fixed:true}));
+const anchors=(M_?[[-HALF-9,1],[-HALF-2,0],[-HALF,0],[HALF,0],[HALF+2,0],[HALF+9,1],...M_.a.map(([a,b,c])=>a==="l"?[c-HALF,b]:a==="r"?[HALF-c,b]:[a-HALF,b])]:[[-29,1],[-HALF-2,0],[-HALF,0],[HALF,0],[HALF+2,0],[29,1],[-HALF,LOW],[HALF,LOW],[-1,PIER],[1,PIER]]).map(([x,y])=>({x,y,fixed:true}));
 let joints=[...anchors],beams=[],history=[],future=[];
 {let prev=anchors[2];for(let x=-HALF+PANEL;x<=HALF;x+=PANEL){const j=x===HALF?anchors[3]:{x,y:0,node:true};if(x<HALF)joints.push(j);beams.push({a:prev,b:j,mat:"deck"});prev=j}}
-const still=matchMedia("(prefers-reduced-motion: reduce)");let grid=1.5,showGrid=true;const toGrid=v=>Math.round(v/grid)*grid;let snap=true,tool="steel",start=null,cursor=null,down=null,scale=1,ox=0,oy=0,reach=.6,dpr=1,bg=null,pointer="mouse",note="",broke=null;
+const still=matchMedia("(prefers-reduced-motion: reduce)");let grid=1,showGrid=true;const toGrid=v=>Math.round(v/grid)*grid;let snap=true,tool="steel",start=null,cursor=null,down=null,scale=1,ox=0,oy=0,reach=.6,dpr=1,bg=null,pointer="mouse",note="",broke=null;
 
 /* ---------- textures made from noise ---------- */
 let seed=7;
@@ -306,7 +307,7 @@ void main(){vec2 p=pos();float X=(p.x-1.)/25.,Y=(9.5-p.y)/25.;if(Y<-.003){gl_Fra
 const PYLON=NOISE+`
 vec4 blk(vec2 p){float H=.78,r=floor(p.y/H),fy=p.y/H-r,W=1.28+.5*h1(vec2(r,3.)),x=p.x/W+h1(vec2(r,8.))+(mod(r,2.))*.5,c=floor(x),fx=x-c;vec2 e=vec2(min(fx,1.-fx)*W,min(fy,1.-fy)*H);e+=(vec2(fbm(p*5.),fbm(p*5.+20.))-.5)*.05;float m=min(e.x,e.y),id=h1(vec2(c,r)+.5);
  float h=smoothstep(0.,.11,m)*.42+(id-.5)*.16+fbm(p*3.2+id*9.)*.34+fbm(p*13.)*.13+(fx-.5)*(id-.5)*.2;return vec4(h,smoothstep(.0,.045,m),id,h1(vec2(r,c)+4.));}
-void main(){vec2 p=pos();float hw=1.72+max(0.,p.y-7.3)*.055,u=p.x/hw;vec4 a=blk(p);float e=.016;float hx=blk(p+vec2(e,0)).x,hy=blk(p+vec2(0,e)).x;
+void main(){vec2 p=pos();float hw=1.72+max(0.,p.y-7.)*.055,u=p.x/hw;vec4 a=blk(p);float e=.016;float hx=blk(p+vec2(e,0)).x,hy=blk(p+vec2(0,e)).x;
  vec3 N=normalize(vec3(-(hx-a.x)/e*.32+u*u*u*1.15,(hy-a.x)/e*.32+.04,1.));float d=max(0.,dot(N,normalize(vec3(.62,.62,.55))));
  vec3 c=mix(vec3(.36,.355,.35),vec3(.57,.55,.515),a.z);c=mix(c,vec3(.52,.43,.34),step(.72,a.w)*.6);c*=.80+.4*vn(p*46.);c=mix(vec3(.17,.16,.15),c,a.y);
  float st=smoothstep(.5,.8,vn(vec2(p.x*3.+4.,p.y*.17)));c*=1.-st*.36*smoothstep(13.,5.,p.y);c=mix(c,vec3(.68,.67,.63),smoothstep(.72,.86,vn(vec2(p.x*4.5,p.y*.3+7.)))*.28*smoothstep(10.,5.,p.y));
@@ -397,7 +398,7 @@ function boulders(c){seed=451;const spots=[];[-1,1].forEach(m=>{const f=faceX(m,
 function nearLayer(far,wood){if(M_)return MAP3.sheet();const fg=mk(cv.width,cv.height),c=fg.getContext("2d"),Bt=Math.max(20,base.Bt);c.setTransform(dpr*scale,0,0,dpr*scale,dpr*ox,dpr*oy);
  /* the trees further back never move, so they are painted once here */
  c.imageSmoothingQuality="high";wood.forEach(t=>{if(t.z)c.drawImage(pines(t.z)[t.n],t.x-1.8*t.s,.15-6.25*t.s,3.6*t.s,6.4*t.s)});cliff(c,-1,far,Bt);cliff(c,1,far,Bt);
- [-1,1].forEach(m=>{const at=(x,w)=>m<0?-x-w:x;block(c,at(HALF-.85,2.5),-.12,2.5,1.15,100);block(c,at(HALF-.85,2.1),LOW-.55,2.1,1.2,40);block(c,at(27.9,2.2),-.05,2.2,1.1,180)});
+ [-1,1].forEach(m=>{const at=(x,w)=>m<0?-x-w:x;block(c,at(HALF-.85,2.5),-.12,2.5,1.15,100);block(c,at(HALF-.85,2.1),LOW-.55,2.1,1.2,40);block(c,at(27.9,2.2),.45,2.2,1.1,180)});
  pylon(c,NEAR+.1);boulders(c);if(dbg.weather===2){const s0=seed;[-1,1].forEach(m=>{const e=faceX(m,0),A=Math.min(m*e,m*far),Z=Math.max(m*e,m*far);drift(c,A,Z,.2,.5);for(let y=1.6;y<NEAR-1;y+=.1){const q=faceX(m,y);if(q<faceX(m,Math.max(0,y-.6))-.16&&q<=faceX(m,y+.1)+.01){drift(c,Math.min(m*q,m*(q+.8)),Math.max(m*q,m*(q+.8)),y,.16);y+=.7}}const o=m<0?-HALF-1.25:HALF-.85;drift(c,o,o+2.1,LOW-.53,.14)});drift(c,-2.18,2.18,PIER-.44,.16);seed=s0}c.clearRect(-far-20,NEAR,2*far+40,300);return fg}
 function scenery(w,h){if(M_)return MAP3.begin(w,h);if(!glc)glInit(); /* always painted for the whole view */
  const L=-ox/scale-1,Rr=(w-ox)/scale+1,far=Math.max(-L,Rr,HALF+8);base.Bt=(h-oy)/scale+1;
@@ -428,14 +429,12 @@ const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),near=(a,b)=>dist(a,b)<.01;
 const pierPrice=p=>Math.round(Math.max(0,bedAt(p.x)-p.y)*PIER_PRICE);
 const cost=()=>beams.reduce((s,m)=>s+price(m.a,m.b,m.mat),0)+joints.reduce((s,j)=>s+(j.pier?pierPrice(j):0),0);
 const price=(a,b,mat)=>Math.round(dist(a,b)*MAT[mat].price);
-/* budgets come in steps: full marks up to BUDGET, one point less for each STEP past it, and no pass past LIMIT */
-const tier=c=>c<=BUDGET?0:Math.ceil((c-BUDGET)/STEP);
 const money=n=>(n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US");
 function nearestJoint(p,r=reach){let best=null,bd=r;for(const j of joints){const d=dist(j,p);if(d<bd){bd=d;best=j}}return best}
 /* Where an end lands: an existing joint, a new joint on the track, the invisible 1 m grid, or exactly here. */
 function place(p){
  const at=j=>({x:j.x,y:j.y,joint:j});
- const j=nearestJoint(p,snap&&grid<1?Math.min(reach,.3):reach);if(j)return at(j);
+ const j=nearestJoint(p,snap&&grid<=1?Math.min(reach,.5):reach);if(j)return at(j);
  if(Math.abs(p.y)<(snap?grid/2:.5)&&Math.abs(p.x)<HALF){const q={x:snap?toGrid(p.x):p.x,y:0},n=nearestJoint(q,.99);return n?at(n):{...q,deck:true}}
  if(!snap)return{x:p.x,y:p.y};
  const s={x:toGrid(p.x),y:toGrid(p.y)},same=nearestJoint(s,.6);
@@ -451,11 +450,12 @@ function endFor(a,p){const M=longest()+1e-6,e=place(p);if(dist(a,e)<=M)return e;
 const onTrack=p=>p.y===0&&Math.abs(p.x)<=HALF;
 /* Rock rule: rock can't be used as a free support. A piece only gets to dig in (up to DEEP metres) when it
    joins a connection point. Only the very far ones on the banks (for cables) get no allowance. */
-const GRAZE=.25,DEEP=2;
+/* BANK: the far bank points sit 1 m down, so a piece may come up through that much ground and no more */
+const GRAZE=.25,DEEP=2,BANK=1.1;
 function depth(x,y){if(M_)return y>0?Math.max(0,MAP3.field(x,y)):0;const ax=Math.abs(x),f=faceX(x<0?-1:1,y);let d=y>0&&ax>f?Math.min(ax-f,y):0;
  const w=y>PIER+.55?pierW(y):2.15,top=y-(PIER-.45);if(top>0&&ax<w)d=Math.max(d,Math.min(top,w-ax));return d}
 const fixedAt=p=>anchors.find(q=>dist(p,q)<.01),front=p=>{const q=fixedAt(p);return !!q&&Math.abs(q.x)<=HALF+2};
-function clips(a,b){if([a,b].some(p=>!fixedAt(p)&&depth(p.x,p.y)>GRAZE))return true;const lim=front(a)||front(b)?DEEP:GRAZE,n=Math.ceil(dist(a,b)/.15);let hits=0;
+function clips(a,b){if([a,b].some(p=>!fixedAt(p)&&depth(p.x,p.y)>GRAZE))return true;const lim=front(a)||front(b)?DEEP:fixedAt(a)||fixedAt(b)?BANK:GRAZE,n=Math.ceil(dist(a,b)/.15);let hits=0;
  for(let i=1;i<n;i++)if(depth(a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n)>lim&&++hits>2)return true;return false}
 /* an arch beam bulges upward between its two ends and is built from short stiff lengths */
 /* which way a new arch curves: under hangs below its two ends, over rises above them */
@@ -467,8 +467,11 @@ const valueOf=(a,b,mat)=>mat==="arch"?archSegs(a,b).reduce((s,[p,q])=>s+price(p,
 const barred=t=>!!(MAT[t]&&(PLAY.only&&!PLAY.only.includes(t)||PLAY.ban&&PLAY.ban.includes(t)));
 const pieces=()=>{const seen=new Set();let n=0;for(const m of beams)if(m.mat!=="deck"&&!(m.g&&seen.has(m.g))){n++;if(m.g)seen.add(m.g)}return n};
 const ruleSays=()=>{const t=PLAY.why?PLAY.why:"",n=(M_&&M_.no||[]).join(". ");return n+(t?". "+t+".":n?".":"")};
-function problem(a,b){if(barred(tool))return(PLAY.why||"that can't be used here").toLowerCase();const pts=tool==="arch"&&(PLAY.above||PLAY.under)?archPoints(a,b):[a,b];if(PLAY.above&&pts.concat(a,b).some(p=>p.y>.6))return"nothing can go below the track here";if(PLAY.under&&pts.concat(a,b).some(p=>p.y<-.6))return"nothing can go above the track here";
+const broke_=v=>!free&&cost()+v>BUDGET;
+function problem(a,b){if(barred(tool))return(PLAY.why||"that can't be used here").toLowerCase();const pts=tool==="arch"&&(PLAY.above||PLAY.under)?archPoints(a,b):[a,b];/* the fixed points are part of the ground, so they can always be used */
+ if(PLAY.above&&pts.concat(a,b).some(p=>p.y>.6&&!fixedAt(p)))return"nothing can go below the track here";if(PLAY.under&&pts.concat(a,b).some(p=>p.y<-.6))return"nothing can go above the track here";
  if(PLAY.hang&&!PULL[tool]&&[a,b].some(p=>Math.abs(p.x)<HALF-.6))return"only cables can go out over the gap";
+ if(broke_(valueOf(a,b,tool)))return"not enough money";
  if(PLAY.max&&pieces()>=PLAY.max)return"only "+PLAY.max+" pieces on this map";if(PLAY.long&&tool!=="arch"&&dist(a,b)>PLAY.long+.01)return"too long for this map";if(tool==="arch"){if(dist(a,b)<4)return"too short";if(Math.abs(a.x-b.x)<3)return"too steep for an arch";
   if(archSegs(a,b).some(([p,q])=>clips(p,q)))return"goes through rock";
   if(a.joint&&b.joint&&beams.some(m=>m.ends&&m.ends.includes(a.joint)&&m.ends.includes(b.joint)))return"already there";return null}
@@ -487,7 +490,7 @@ function addBeam(a,b){if(problem(a,b))return false;save();
  if(tool==="arch"){const g_=++archId,p=archPoints(A,B);let last=A;for(let i=1;i<=ARCH_N;i++){let j=B;if(i<ARCH_N){j=joints.find(q=>dist(q,p[i])<.3);if(!j){j={x:p[i].x,y:p[i].y};joints.push(j)}}beams.push({a:last,b:j,mat:"arch",g:g_,ends:[A,B]});last=j}sfx.place("arch");return true}
  beams.push({a:A,b:B,mat:tool});sfx.place(tool);return true}
 const pierSpot=p=>snap?{x:toGrid(p.x),y:toGrid(p.y)}:{x:p.x,y:p.y};
-function pierProblem(p){if(M_&&bedAt(p.x)-p.y<.8)return"no room for a pier here";if(p.y<1||p.y>12)return"the top must be under the track";if(Math.abs(p.x)>HALF-2)return"too close to the cliff";if(!M_&&Math.abs(p.x)<4)return"too close to the pylon";
+function pierProblem(p){if(broke_(pierPrice(p)))return"not enough money";if(M_&&bedAt(p.x)-p.y<.8)return"no room for a pier here";if(p.y<1||p.y>12)return"the top must be under the track";if(Math.abs(p.x)>HALF-2)return"too close to the cliff";if(!M_&&Math.abs(p.x)<4)return"too close to the pylon";
  if(joints.filter(j=>j.pier).length>=PIER_MAX)return"only "+PIER_MAX+" piers";if(joints.some(j=>j.pier&&Math.abs(j.x-p.x)<3))return"too close to your other pier";if(joints.some(j=>dist(j,p)<.6))return"something is already there";return null}
 function addPier(p){if(pierProblem(p))return false;save();joints.push({x:p.x,y:p.y,fixed:true,pier:true});sfx.place("pier");return true}
 const pickPier=p=>joints.find(j=>j.pier&&Math.abs(p.x-j.x)<.9&&p.y>j.y-.4&&p.y<bedAt(j.x));
@@ -587,8 +590,8 @@ function crash(S){const out=S.near.filter(c=>c.fall&&!c.gone);for(const c of out
 
 const cl=v=>Math.max(0,Math.min(1,v));
 function score(S){const own=S.E.filter(e=>e.mat!=="deck"&&!e.bit),all=S.E.filter(e=>!e.bit),worst=S.first?1:Math.max(...all.map(e=>e.peak)),avg=own.length?own.reduce((s,e)=>s+e.peak,0)/own.length:0;
- const parts=[["Strength",35,cl((1-worst)/.45)],["Money",25,cost()<=LIMIT?1-tier(cost())/25:0],["Low sag",20,cl(1-(S.sag-.3)/1)],["Load shared",10,cl(avg/worst/.5)],["Steady",10,cl(1-(S.shake-.45)/2)]].map(([n,m,v])=>[n,m,Math.round(m*v)]);
- const total=parts.reduce((s,p)=>s+p[2],0);const top=all.reduce((a,e)=>e.peak>a.peak?e:a,all[0]);return{held:true,top:top.src,topMat:top.mat,share:worst?avg/worst:1,win:total>=70&&cost()<=LIMIT,overspent:cost()>LIMIT,total,parts,worst,sag:S.sag,shake:S.shake,cost:cost()}}
+ const parts=[["Strength",47,cl((1-worst)/.45)],["Low sag",27,cl(1-(S.sag-.3)/1)],["Load shared",13,cl(avg/worst/.5)],["Steady",13,cl(1-(S.shake-.45)/2)]].map(([n,m,v])=>[n,m,Math.round(m*v)]);
+ const total=parts.reduce((s,p)=>s+p[2],0);const top=all.reduce((a,e)=>e.peak>a.peak?e:a,all[0]);return{held:true,top:top.src,topMat:top.mat,share:worst?avg/worst:1,win:total>=70&&cost()<=BUDGET,overspent:cost()>BUDGET,total,parts,worst,sag:S.sag,shake:S.shake,cost:cost()}}
 
 /* ---------- drawing ---------- */
 function line(a,b,w,col){g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}
@@ -832,7 +835,7 @@ let dots=null;const lit=new Map();
 function drawGrid(){const pier=tool==="pier"&&cursor;if(!start&&!pier){lit.clear();return}
  const key=[scale,ox,oy,cv.width,cv.height,dpr,tool,start?start.x+"/"+start.y:"",dbg.long,archDown,beams.length,joints.length].join();
  if(!dots||dots.key!==key){const o=dots&&dots.o||mk(1,1);o.width=cv.width;o.height=cv.height;const c=o.getContext("2d"),r=Math.max(2.6,Math.min(6,scale*.11)),w=Math.max(1.2,r*.4);dots={key,o};c.setTransform(dpr,0,0,dpr,0,0);c.beginPath();
-  for(let i=-20;i<=20;i++)for(let k=-9;k*grid<DEEPEST-.3;k++){const p={x:i*grid,y:k*grid};if(!k||nearestJoint(p,.6)||(pier?pierProblem(p):problem(start,p)||longest()+.01<dist(start,p)))continue;const a=ox+p.x*scale,b=oy+p.y*scale;c.moveTo(a+r,b);c.arc(a,b,r,0,TAU)}
+  for(let i=-Math.ceil(30/grid);i*grid<=30;i++)for(let k=-Math.ceil(14/grid);k*grid<DEEPEST-.3;k++){const p={x:i*grid,y:k*grid};if(!k||nearestJoint(p,.6)||(pier?pierProblem(p):problem(start,p)||longest()+.01<dist(start,p)))continue;const a=ox+p.x*scale,b=oy+p.y*scale;c.moveTo(a+r,b);c.arc(a,b,r,0,TAU)}
   c.lineWidth=w+1.8;c.strokeStyle="rgba(12,18,24,.38)";c.stroke();c.lineWidth=w;c.strokeStyle="rgba(255,255,255,.8)";c.stroke()}
  g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(dots.o,0,0);g.restore();
  const now=performance.now();if(cursor&&snap){const t=pier?pierSpot(cursor):endFor(start,cursor);if(!t.joint&&t.y&&!(pier?pierProblem(t):problem(start,t)))lit.set(t.x+"/"+t.y,{x:t.x,y:t.y,t:now})}
@@ -867,15 +870,15 @@ function draw(){
  let label=null;
  if(tool==="copy"){if(sel){g.fillStyle="rgba(255,194,61,.16)";g.strokeStyle="#ffc23d";g.lineWidth=2/scale;const x=Math.min(sel.a.x,sel.b.x),y=Math.min(sel.a.y,sel.b.y),bw=Math.abs(sel.a.x-sel.b.x),bh=Math.abs(sel.a.y-sel.b.y);g.fillRect(x,y,bw,bh);g.strokeRect(x,y,bw,bh)}
   else if(clip&&cursor){let total=0;for(const o of ghost(cursor)){const f=fits(o),segs=o.mat==="arch"?curved(o,()=>archSegs(f.a,f.b)):[[f.a,f.b]];if(!f.bad)total+=valueOf(f.a,f.b,o.mat);segs.forEach(([p,q])=>{g.globalAlpha=.6;piece(p,q,o.mat);if(f.bad){g.globalAlpha=.7;line(p,q,.22,"#ff4a3a")}g.globalAlpha=1})}
-   label=[cursor,money(total),cost()+total>LIMIT?"too much to pass":"paste",cost()+total>LIMIT]}}
+   label=[cursor,money(total),cost()+total>BUDGET?"not enough money":"paste",cost()+total>BUDGET]}}
  if(tool==="delete"&&cursor){const i=pick(cursor),j=pickPier(cursor);g.globalAlpha=.75;g.lineCap="round";if(i>=0){const g_=beams[i].g;(g_?beams.filter(m=>m.g===g_):[beams[i]]).forEach(m=>line(m.a,m.b,.4,"#ff3b2a"))}else if(j){g.lineCap="butt";line(j,{x:j.x,y:bedAt(j.x)},1.2,"#ff3b2a")}g.globalAlpha=1}
  if(tool==="pier"&&cursor){const p=pierSpot(cursor),bad=pierProblem(p);if(p.y>-1){g.globalAlpha=.7;pierShape(p);if(bad){g.lineCap="butt";line(p,{x:p.x,y:bedAt(p.x)},1.2,"rgba(255,70,55,.75)")}g.globalAlpha=1;
-   label=[p,money(pierPrice(p)),bad||(cost()+pierPrice(p)>LIMIT?"too much to pass":"concrete pier"),bad]}}
+   label=[p,money(pierPrice(p)),bad||"concrete pier",bad]}}
  if(start){dot(start,.34,"rgba(255,180,58,.45)");
   if(cursor){const end=endFor(start,cursor),bad=problem(start,end);
    if(dist(start,end)>.05){const segs=tool==="arch"?archSegs(start,end):[[start,end]],val=valueOf(start,end,tool),len=segs.reduce((s,[p,q])=>s+dist(p,q),0);segs.forEach(([p,q])=>{piece(p,q,tool);if(bad){g.globalAlpha=.65;line(p,q,.24,"#ff4a3a");g.globalAlpha=1}});
     dot(end,.14,bad?"#ff6b5e":"#fff");if(end.joint||end.deck){g.strokeStyle="#ffb43a";g.lineWidth=.1;g.beginPath();g.arc(end.x,end.y,.36,0,TAU);g.stroke()}
-    label=[end,money(val),len.toFixed(1)+" m"+(bad?" · "+bad:cost()<=LIMIT&&cost()+val>LIMIT?" · too much to pass":tier(cost()+val)>tier(cost())?" · cost score drops to "+(100-4*tier(cost()+val))+"%":end.max?" · longest":""),bad]}}}
+    label=[end,money(val),len.toFixed(1)+" m"+(bad?" · "+bad:end.max?" · longest":""),bad]}}}
  if(label)tag(...label)}
 
 /* ---------- copy and paste ---------- */
@@ -1675,7 +1678,7 @@ Object.assign(SRC,{land0:LANDV(0),land1:LANDV(1),land2:LANDV(2),skyv:SKYV,cliffv
 /* ---------- one map made ready: outline, view, places to attach ---------- */
 const toneV=m=>m.roof?[.80,.86,.92]:m.t==="lava"&&(m.sky||0)?[.96,.88,.85]:[[1,1,1],[1,.80,.67],[.34,.43,.64]][m.sky||0].map((v,i)=>v*(m.weather===3||m.murk>.6?[.86,.90,.94][i]:1));
 function readyV(m,n){if(m.R)return m.R;if(!m.play)return bigV(m,n);const W=m.w,v_=m.vista,b_=LOOKS[v_.look],o=b_?{...b_,rock:ROCKS[b_.rock],land:{...LANDS[b_.land],...v_.ld},...v_}:v_,[cx,cy,w]=m.view,V0={x:cx-w/2,y:cy-w*9/32,w,h:w*9/16},wl=m.pool,F=4000,back=m.back||9;
- const A=[[0,0],[W,0],[-back,.5],[W+back,.5]];for(const a of m.a)A.push([a[0],a[1]]);
+ const A=[[0,0],[W,0],[-back,1],[W+back,1]];for(const a of m.a)A.push([a[0],a[1]]);
  /* the rock is left whole round every fixed point, and worn everywhere else */
  const keep=(x,y)=>A.reduce((k,[a,b])=>Math.min(k,clamp((Math.hypot(a-x,b-y)-1.0)/1.5,0,1)),clamp(y/.7,0,1));
  const g=rough(chaikin(m.g,2),.09,o.amp||1.2,n*5+3,keep);g[0]=[m.g[0][0],0];g[g.length-1]=[m.g[m.g.length-1][0],0];
@@ -1765,7 +1768,7 @@ function frontV(c,R,V,OW,OH,trees){const{o,m,W,ground:G}=R,z=OW/V.w,L=V.x-2,Rr=V
  for(const[kd,i,x,y,s]of o.set||[])stand(c,R,z,kd,i,x,y??(topAt(G,x)+.12),s);
  if(o.auto&&o.low.length&&!o.snow){const big=R.Z>1.7,ks=big?[...o.low.filter(k=>KINDS[k][1]>1.2),...o.k]:o.low,list=[];seed=1700+R.n*13;const step=R.step||.1;for(const p of[line,...(m.roof?[]:R.extra)])for(let j=4;j<p.length-4;j++){const[x,y]=p[j],a=p[j-4],b=p[j+4],dx=b[0]-a[0],dy=b[1]-a[1],r=rnd(),v=rnd(),w=rnd(),u=rnd();if((p===line&&y<1.2)||y>wl-.3*zt||dx<=0||Math.abs(dy)>dx*1.8||r>(o.thick??.5)*Math.max(.12,step*.55)||nearA(x,y,1.5*zt))continue;const kd=ks[Math.floor(v*ks.length)];if(!kd)continue;list.push([x,y+.10*zt,(.55+.6*w)*(KINDS[kd][1]>5?.5:1),kd,Math.floor(u*KINDS[kd][4])])}list.sort((a,b)=>a[1]-b[1]);list.forEach(([x,y,s,kd,i])=>stand(c,R,z,kd,i,x,y,s,hash(x)<.5?-1:1,0,clamp(y*.004,0,.3)))}
  /* concrete seats, the same ones as map 1 */
- const b_=W<24?.8:1;if(o.auto)seats(c,R);else R.anch.forEach(([x,y],i)=>{if(i<2)block(c,i?x-.85*b_:x-1.65*b_,-.12,2.5*b_,1.15*b_,100);else if(i<4)block(c,x-1.1*b_,-.05,2.2*b_,1.1*b_,180);else block(c,x-1.05*b_,y-.55*b_,2.1*b_,1.2*b_,40+i*30)});
+ const b_=W<24?.8:1;if(o.auto)seats(c,R);else R.anch.forEach(([x,y],i)=>{if(i<2)block(c,i?x-.85*b_:x-1.65*b_,-.12,2.5*b_,1.15*b_,100);else if(i<4)block(c,x-1.1*b_,y-.55*b_,2.2*b_,1.1*b_,180);else block(c,x-1.05*b_,y-.55*b_,2.1*b_,1.2*b_,40+i*30)});
  if(dbg.weather===2){drift(c,L,m.g[0][0],.2,.5);drift(c,m.g[m.g.length-1][0],Rr,.2,.5)}
  if(m.up)[0,W].forEach((x,i)=>{block(c,i?W-.2:-1.4,-7.6,1.6,1.5,60);block(c,i?W-.1:-1.1,-6.3,1.2,5.8,120)});if(m.light)lighthouse(c,...m.light);
  if(R.open)c.clearRect(L-9,wl,Rr-L+18,3e3);if(R.tone)dim(c,OW,OH,R.tone)}
@@ -1826,7 +1829,7 @@ return{begin,sheet,back,air,field,lean,groundAt,corners};
 
 /* ---------- controls ---------- */
 const ICON={play:'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>',stop:'<svg viewBox="0 0 24 24"><path d="M7 7h10v10H7z"/></svg>'};
-function ui(){if(!sim)remember();const c=cost();$("#undo").disabled=!history.length;$("#redo").disabled=!future.length;$("#clear").disabled=!beams.some(m=>m.mat!=="deck")&&!joints.some(j=>j.pier);$("#hint").hidden=!!sim||tool!=="delete";$("#clip").hidden=!!sim||tool!=="copy";$("#clipmsg").textContent=clip?clipNote+"Tap to paste. An end snaps onto any joint nearby.":"Drag a box around the pieces to copy (or tap one).";["rotl","rotr","flip","reclip"].forEach(k=>$("#"+k).hidden=!clip);const k=Math.min(tier(c),STEPS),cap=BUDGET+k*STEP,bust=c>LIMIT;$("#goal").textContent=k?"For a "+(100-4*k)+"% cost score":"For a perfect cost score";$("#goal").hidden=bust;$("#left").textContent=money(cap-c)+(bust?"":" left");$("#over100").hidden=!bust;$("#dbgbreak").disabled=!sim||!!sim.done;$("#money").classList.toggle("neg",bust);$("#bar i").style.width=100*cl(k?(cap-c)/STEP:1-c/BUDGET)+"%";
+function ui(){if(!sim)remember();const c=cost();$("#undo").disabled=!history.length;$("#redo").disabled=!future.length;$("#clear").disabled=!beams.some(m=>m.mat!=="deck")&&!joints.some(j=>j.pier);$("#hint").hidden=!!sim||tool!=="delete";$("#clip").hidden=!!sim||tool!=="copy";$("#clipmsg").textContent=clip?clipNote+"Tap to paste. An end snaps onto any joint nearby.":"Drag a box around the pieces to copy (or tap one).";["rotl","rotr","flip","reclip"].forEach(k=>$("#"+k).hidden=!clip);const bust=c>BUDGET;$("#goal").textContent="Budget "+money(BUDGET);$("#goal").hidden=bust;$("#left").textContent=money(BUDGET-c)+(bust?"":" left");$("#over100").hidden=!bust;$("#dbgbreak").disabled=!sim||!!sim.done;$("#money").classList.toggle("neg",bust);$("#bar i").style.width=100*cl(1-c/BUDGET)+"%";
  $("#tools").hidden=!!sim;$("#carts").hidden=!sim;$("#fast").hidden=!sim;$("#money").hidden=!!sim;$("#mapb").hidden=!!sim;$("#rule").hidden=!!sim||!(M_&&M_.no);$("#go").innerHTML=sim?ICON.stop:ICON.play;$("#go").setAttribute("aria-label",sim?"Stop the test":"Test the bridge");$("#go").title=sim?"Stop":"Test";$("#end").hidden=!(sim&&sim.shown)}
 function pips(){$("#over").textContent=sim.over.toLocaleString("en")+" of "+WAGONS.toLocaleString("en")+" wagons over";[...$("#pips").children].forEach((e,i)=>e.className=i<Math.floor(sim.over/WAGONS*15+1e-9)?"on":"")}
 const at=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left-ox)/scale,y:(e.clientY-r.top-oy)/scale}};
@@ -1884,7 +1887,7 @@ $("#clear").onclick=()=>{if($("#clear").disabled)return;sfx.remove();clipDrop();
 $("#undo").onclick=()=>step_(history,future);$("#redo").onclick=()=>step_(future,history);
 const clearAll=()=>{if(beams.some(m=>m.mat!=="deck")||joints.some(j=>j.pier)){save();beams=beams.filter(m=>m.mat==="deck");joints=joints.filter(j=>!j.pier);tidy()}cancel();redo()};
 addEventListener("keydown",e=>{if(sim)return;const k=e.key.toLowerCase(),c=e.ctrlKey||e.metaKey;if(k==="escape"){cancel();clipDrop();redo()}else if(c&&k==="c"){e.preventDefault();$('[data-tool="copy"]').click()}else if(tool==="copy"&&clip&&!c&&(k==="r"||k==="f")){if(k==="r")turn+=Math.PI/12*(e.shiftKey?-1:1);else flipped=!flipped;redo()}else if(c&&(k==="y"||k==="z"&&e.shiftKey)){e.preventDefault();step_(future,history)}else if(c&&k==="z"){e.preventDefault();step_(history,future)}});
-const stop=()=>{const r=sim&&sim.done;broke=sim&&sim.first?sim.first.src:r&&r.held&&r.parts[0][2]<35?r.top:null;sim=null;cv.style.transform="";engineStop();redo()};
+const stop=()=>{const r=sim&&sim.done;broke=sim&&sim.first?sim.first.src:r&&r.held&&r.parts[0][2]<47?r.top:null;sim=null;cv.style.transform="";engineStop();redo()};
 $("#go").onclick=()=>{if(sim){stop();return}cancel();sim=makeSim();spent={snap:0,after:0,clang:0,splash:0,small:0};sfx.horn();engineStart();pips();ui()};
 $("#back").onclick=stop;
 $("#fast").onclick=()=>{speed={1:2,2:5,5:10}[speed]||1;$("#fast").textContent=speed+"x"};
@@ -1892,11 +1895,10 @@ const WHAT={girder:"a heavy girder",rod:"a tie rod",arch:"an arch beam",wood:"a 
 /* for each score: what it measures, how you did, and what to try */
 function explain(name,r){const pct=v=>Math.round(v*100)+"%",cm=v=>Math.round(v*100)+" cm";switch(name){
  case"Strength":return["How close your hardest-working piece came to snapping.","Yours reached "+pct(r.worst)+" of its limit ("+WHAT[r.topMat]+"). Full marks: 55% or less.","Add a brace near the piece marked red, or use steel there. Shorter pieces are stronger."];
- case"Money":return["What you spent. Cheaper scores higher.","You spent "+money(r.cost)+". Full marks: "+money(BUDGET)+" or less.",r.cost>LIMIT?"Over "+money(LIMIT)+" you can't pass. Remove pieces.":"Delete pieces that do little, or swap some steel for wood."];
  case"Low sag":return["How far the track dipped under the train.","Yours dipped "+cm(r.sag)+". Full marks: 30 cm or less.","Hold up the track at more of its joints, or make the truss deeper."];
  case"Load shared":return["Whether all your pieces do their share of the work.","Your average piece did "+pct(r.share)+" as much as the busiest. Full marks: 50% or more.","Remove lazy pieces, and give the busiest one some help."];
  default:return["How much the bridge bounced and wobbled.","Its fastest bounce was "+r.shake.toFixed(1)+" m/s. Full marks: 0.45 or less.","Make triangles, and tie loose points to the white rings on the rock."]}}
-const NAMES={Strength:"Strength",Money:"Cost","Low sag":"Sag","Load shared":"Teamwork",Steady:"Steadiness"};
+const NAMES={Strength:"Strength","Low sag":"Sag","Load shared":"Teamwork",Steady:"Steadiness"};
 const check=(ok,text)=>'<div class="ck '+(ok?"yes":"no")+'"><s>'+(ok?"&#10003;":"&#10007;")+"</s>"+text+"</div>";
 function finish(){const r=sim.done;sim.shown=true;
  const stars=!r.win?0:r.total>=100?3:r.total>=85?2:1;
@@ -1904,7 +1906,7 @@ function finish(){const r=sim.done;sim.shown=true;
  r.win?sfx.win(stars):sfx.fail();
  $("#next").hidden=!(r.win&&WHICH<NAMED.length);$("#stars").innerHTML=[1,2,3].map(n=>'<span class="'+(n<=stars?"on":"")+'">&#9733;</span>').join("");
  $("#em").innerHTML=check(r.held,r.held?"The whole train crossed":sim.over.toLocaleString("en")+" of "+WAGONS.toLocaleString("en")+" wagons got across")
-  +(r.held?check(!r.overspent,r.overspent?"Spent "+money(r.cost-LIMIT)+" over the "+money(LIMIT)+" limit":"Cost "+money(r.cost)+", within the limit")+check(r.total>=70,"Score "+r.total+" out of 100 (70 to pass)"):"")
+  +(r.held?check(!r.overspent,r.overspent?"Spent "+money(r.cost-BUDGET)+" over the "+money(BUDGET)+" budget":"Cost "+money(r.cost)+", within the budget")+check(r.total>=70,"Score "+r.total+" out of 100 (70 to pass)"):"")
   +(r.win&&stars<3?'<p>'+(stars===1?"Score 85 for two stars.":"Score 100 for three stars.")+"</p>":"");
  if(!r.held){$("#rows").innerHTML='<div class="r low"><em>'+(sim.first?"First to break: "+WHAT[sim.first.mat]:"The track got too steep")+'</em><small class="tip">Try: '+(!sim.first?"Hold up the track where it dipped, from any of the white rings.":sim.first.mat==="deck"?"The track can't span that far by itself. Put a support under the joint that's marked red.":PULL[sim.first.mat]?"Add more cables or rods so each carries less. They only pull, so they can't push anything up.":"Brace it near the piece marked red. Shorter pieces and triangles are much stronger"+(sim.first.mat==="wood"?", or swap it for steel.":"."))+"</small></div>";ui();return}
  const worstGap=Math.max(...r.parts.map(p=>p[1]-p[2]));let flagged=false;
@@ -1929,7 +1931,7 @@ requestAnimationFrame(loop);
 for(let i=0;i<15;i++)$("#pips").append(document.createElement("i"));
 new ResizeObserver(()=>{bg=null;draw()}).observe(cv);
 /* for testing: build from a list of [x1,y1,x2,y2,material], and run a crossing without waiting */
-window.heavyCrossing={build(list){clearAll();const old=tool,sn=snap,gd=grid;snap=!M_;grid=1;reach=.35;const ad=archDown;archDown=false;const bad=[];for(const[a,b,c,d,m]of list){tool=m;if(m==="pier"){if(!addPier({x:a,y:b}))bad.push([a,b,m,pierProblem({x:a,y:b})]);continue}const s=place({x:a,y:b}),e=place({x:c,y:d});if(!addBeam(s,e))bad.push([a,b,c,d,problem(s,e)])}tool=old;snap=sn;grid=gd;archDown=ad;redo();return bad},
+window.heavyCrossing={build(list){clearAll();free=true;const old=tool,sn=snap,gd=grid;snap=!M_;grid=1;reach=.35;const ad=archDown;archDown=false;const bad=[];for(const[a,b,c,d,m]of list){tool=m;if(m==="pier"){if(!addPier({x:a,y:b}))bad.push([a,b,m,pierProblem({x:a,y:b})]);continue}const s=place({x:a,y:b}),e=place({x:c,y:d});if(!addBeam(s,e))bad.push([a,b,c,d,problem(s,e)])}tool=old;snap=sn;grid=gd;archDown=ad;free=false;redo();return bad},
  run(){const S=makeSim();S.quiet=true;while(!S.done&&S.t<150+WAGONS*2)step(S);const f=S.first;return{...S.done,sag:S.sag,shake:S.shake,over:S.over,t:+S.t.toFixed(1),first:f&&[f.mat,...[f.src.a,f.src.b].flatMap(j=>[j.x,j.y])],peaks:S.E.filter(e=>!e.bit).map(e=>[e.mat,e.src.a.x,e.src.a.y,e.src.b.x,e.src.b.y,+e.peak.toFixed(2)]).sort((a,b)=>b[5]-a[5]).slice(0,8)}}};
 /* finished bridges for testing only, not shown in the game. Lists are for the left half and are mirrored */
 const mirror=l=>l.flatMap(q=>{const m=[-q[0],q[1],-q[2],q[3],q[4]];return q[0]===-q[2]&&q[1]===q[3]||q[0]===0&&q[2]===0?[q]:[q,m]});
@@ -1942,7 +1944,7 @@ const EXAMPLES={
  "Through truss":mirror([[-20,0,-18,-4,st],...chain(st,[-18,-4],[-14,-5],[-10,-5],[-6,-5],[-2,-4]),[-2,-4,2,-4,st],...zig([-18,-4],[-14,-5],[-10,-5],[-6,-5],[-2,-4]).slice(1),[-1,PIER,-4,0,st],LEG]),
  "Cable-stayed":mirror([...chain(st,[-1,PIER],[-1,0],[-1,-4],[-1,-9]),[-1,-4,1,-4,st],[-1,-9,1,-9,st],[-1,-4,1,-9,st],[0,0,-1,-4,st],LEG,[-1,-9,-20,0,ca],[-1,-9,-16,0,ca],[-1,-9,-12,0,ca],[-1,-9,-8,0,ca],[-1,-4,-4,0,ca],[-1,PIER,-4,0,st],[-20,6,-16,0,st]]),
  /* rail suspension bridges need a stiff truss under the track and extra stays from the towers */
- "Suspension":mirror([...chain(st,[-20,0],[-20,-4],[-21,-9]),...chain(st,[-22,0],[-22,-4],[-21,-9]),[-22,-4,-20,-4,st],[-22,0,-20,-4,st],[-29,.5,-21,-9,ca],...chain(ca,[-21,-9],[-16,-5],[-12,-3],[-8,-2],[-4,-1],[0,-1]),...[[-16,-5],[-12,-3],[-8,-2],[-4,-1],[0,-1]].map(([x,y])=>[x,y,x,0,ca]),...zig([-18,3],[-14,3],[-10,3],[-6,3],[-2,3]),...chain(st,[-18,3],[-14,3],[-10,3],[-6,3],[-2,3]),LEG,[-21,-9,-12,0,ca],[-20,6,-16,0,st]])};
+ "Suspension":mirror([...chain(st,[-20,0],[-20,-4],[-21,-9]),...chain(st,[-22,0],[-22,-4],[-21,-9]),[-22,-4,-20,-4,st],[-22,0,-20,-4,st],[-29,1,-21,-9,ca],...chain(ca,[-21,-9],[-16,-5],[-12,-3],[-8,-2],[-4,-1],[0,-1]),...[[-16,-5],[-12,-3],[-8,-2],[-4,-1],[0,-1]].map(([x,y])=>[x,y,x,0,ca]),...zig([-18,3],[-14,3],[-10,3],[-6,3],[-2,3]),...chain(st,[-18,3],[-14,3],[-10,3],[-6,3],[-2,3]),LEG,[-21,-9,-12,0,ca],[-20,6,-16,0,st]])};
 window.heavyCrossing.examples=EXAMPLES;
 let snowed=false;
 /* debug menu */
@@ -1973,7 +1975,7 @@ function remember(){if(!recalled)return;try{const all=joints.map(j=>({x:j.x,y:j.
 if(location.hostname==="localhost"){let have=null,next=null,due=false;const mark=t=>{let h=t.length;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h},sound=t=>{try{for(const m of t.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(m[1]);return/<\/html>\s*$/.test(t)}catch{return false}};
  const look=async()=>{try{if(!due){const r=await fetch(location.pathname,{cache:"no-store"});if(r.ok){const t=await r.text(),v=mark(t);if(have===null)have=v;else if(v!==have&&v===next)due=sound(t);next=v}}
   if(due&&!sim&&!start&&!down&&!clip&&!sel&&!fingers.size){remember();sessionStorage.setItem("hc-dbg",JSON.stringify(dbg));location.reload();return}}catch{}setTimeout(look,due?700:4000)};look()}
-/* the grid switch. Spacing is always 1.5 m */
+/* the grid switch. Spacing is always 1 m */
 {const show=()=>{$("#gridb").setAttribute("aria-checked",showGrid);$("#gridv").textContent=showGrid?"On":"Off";try{localStorage.setItem("hc-grid",showGrid?"1":"0")}catch{}redo()};
  try{const v=localStorage.getItem("hc-grid");if(v)showGrid=!(v==="0"||v.startsWith("[false"))}catch{}
  $("#gridb").onclick=()=>{showGrid=!showGrid;show()};show()}
