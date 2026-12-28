@@ -1903,7 +1903,7 @@ addEventListener("keydown",e=>{if(sim)return;const k=e.key.toLowerCase(),c=e.ctr
 const stop=()=>{const r=sim&&sim.done;broke=sim&&sim.first?sim.first.src:r&&r.held&&r.parts[0][2]<47?r.top:null;sim=null;cv.style.transform="";engineStop();redo()};
 $("#go").onclick=()=>{if(sim){stop();return}cancel();sim=makeSim();spent={snap:0,after:0,clang:0,splash:0,small:0};sfx.horn();engineStart();pips();ui()};
 $("#back").onclick=stop;
-$("#fast").onclick=()=>{speed={1:2,2:5,5:10}[speed]||1;$("#fast").textContent=speed+"x"};
+$("#fast").onclick=()=>{speed={1:2,2:5,5:10,10:25,25:50,50:100}[speed]||1;$("#fast").textContent=speed+"x"};
 const WHAT={girder:"a heavy girder",rod:"a tie rod",arch:"an arch beam",wood:"a wood beam",steel:"a steel beam",cable:"a cable",deck:"the track"};
 /* for each score: what it measures, how you did, and what to try */
 function explain(name,r){const pct=v=>Math.round(v*100)+"%",cm=v=>Math.round(v*100)+" cm";switch(name){
