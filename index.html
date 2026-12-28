@@ -174,7 +174,7 @@ const LAKE=6,WHICH=(()=>{let v=null;try{v=new URLSearchParams(location.search).g
 const HALF=M_?M_.w/2:20,LOW=6,WATER=9.5,NEAR=M_?(M_.pool??1e3):14.5,PIER=M_?1e3:7,PANEL=4,BUDGET=PLAY.budget||75000,TAU=Math.PI*2,WAG0=PLAY.wagons||15,DEEPEST=M_?Math.max(...M_.g.map(p=>p[1])):NEAR;/* the budget is a hard limit. free is only on while a test bridge is being loaded from the debug menu */
 let free=false;
 /* debug menu: settings for testing, back to normal on every reload */
-const DBG0={speed:1,weight:1,time:1,train:0,wind:0,quake:0,nums:false,long:false,money:false,sky:M_&&M_.sky||0,weather:M_&&M_.weather||0},dbg={...DBG0};let recalled=false;
+const DBG0={speed:1,weight:1,time:1,train:0,wind:0,quake:0,nums:false,long:false,money:false,piers:false,sky:M_&&M_.sky||0,weather:M_&&M_.weather||0},dbg={...DBG0};let recalled=false;
 /* price per metre, longest piece, mass per metre, stiffness, breaking force, and the length where pushing starts to buckle it */
 const MAT={
  wood :{price:150,max:10,kg:80, EA:17e6, S:4.5e5,Lc:6},
@@ -504,7 +504,7 @@ function addBeam(a,b){if(problem(a,b))return false;save();
  beams.push({a:A,b:B,mat:tool});sfx.place(tool);return true}
 const pierSpot=p=>snap?{x:toGrid(p.x),y:toGrid(p.y)}:{x:p.x,y:p.y};
 function pierProblem(p){if(broke_(pierPrice(p)))return"not enough money";if(M_&&bedAt(p.x)-p.y<.8)return"no room for a pier here";if(p.y<1||p.y>12)return"the top must be under the track";if(Math.abs(p.x)>HALF-2)return"too close to the cliff";if(!M_&&Math.abs(p.x)<4)return"too close to the pylon";
- if(joints.filter(j=>j.pier).length>=PIER_MAX)return"only "+PIER_MAX+" piers";if(joints.some(j=>j.pier&&Math.abs(j.x-p.x)<3))return"too close to your other pier";if(joints.some(j=>dist(j,p)<.6))return"something is already there";return null}
+ if(joints.filter(j=>j.pier).length>=PIER_MAX&&!dbg.piers)return"only "+PIER_MAX+" piers";if(joints.some(j=>j.pier&&Math.abs(j.x-p.x)<3))return"too close to your other pier";if(joints.some(j=>dist(j,p)<.6))return"something is already there";return null}
 function addPier(p){if(pierProblem(p))return false;save();joints.push({x:p.x,y:p.y,fixed:true,pier:true});sfx.place("pier");return true}
 const pickPier=p=>joints.find(j=>j.pier&&Math.abs(p.x-j.x)<.9&&p.y>j.y-.4&&p.y<bedAt(j.x));
 function tidy(){ /* drop joints nothing uses, and rejoin track that was only split for a beam */
@@ -1962,11 +1962,11 @@ window.heavyCrossing.examples=EXAMPLES;
 let snowed=false;
 /* debug menu */
 {const P=$("#dbgp"),all=[],row=(title,key,opts)=>{const h=document.createElement("h4"),d=document.createElement("div");h.textContent=title;d.className="g";for(const[v,t]of opts){const b=document.createElement("button");b.type="button";if(typeof DBG0[key]==="boolean"){b.className="tog";b.setAttribute("role","switch");b.innerHTML='<span class="sl" aria-hidden="true"><i></i></span><span></span><em></em>';b.children[1].textContent=t}else b.textContent=t;b.onclick=()=>set(key,typeof DBG0[key]==="boolean"?!dbg[key]:v);all.push([b,key,v]);d.append(b)}P.append(h,d)},
- show=()=>{for(const[b,k,v]of all){if(b.className==="tog"){b.setAttribute("aria-checked",dbg[k]);b.children[2].textContent=dbg[k]?"On":"Off"}else b.setAttribute("aria-pressed",dbg[k]===v)}$("#dbg").classList.toggle("on",Object.keys(DBG0).some(k=>dbg[k]!==DBG0[k]))},
+ show=()=>{if(M_&&!PIER_MAX){$('[data-tool="pier"]').hidden=!dbg.piers;if(!dbg.piers&&tool==="pier")$('[data-tool="steel"]').click()}for(const[b,k,v]of all){if(b.className==="tog"){b.setAttribute("aria-checked",dbg[k]);b.children[2].textContent=dbg[k]?"On":"Off"}else b.setAttribute("aria-pressed",dbg[k]===v)}$("#dbg").classList.toggle("on",Object.keys(DBG0).some(k=>dbg[k]!==DBG0[k]))},
  set=(k,v)=>{const heavy=dbg.weight;if(k==="train"&&sim)stop();dbg[k]=v;if(WAGONS!==(dbg.train||WAG0)){WAGONS=dbg.train||WAG0;parked=null;bodies=null}if(dbg.weight!==heavy)bodies=null;if((dbg.weather===2)!==(snowed===true)){snowed=dbg.weather===2;bg=null}show();redo()},open=o=>{P.hidden=!o;$("#dbg").setAttribute("aria-expanded",o)};
  row("Train weight","weight",[1,2,3,5,10,25,50,100].map(v=>[v,v+"x"]));row("Long train: 1 t, 2 t, 3 t and so on","train",[[0,"Off"],[50,"50"],[100,"100"],[250,"250"],[500,"500"],[1000,"1,000"]]);row("Train speed","speed",[[.5,"0.5x"],[1,"1x"],[2,"2x"],[3,"3x"],[5,"5x"]]);row("Slow motion","time",[[.1,"Very slow"],[.3,"Slow"],[1,"Off"]]);
  row("Wind","wind",[[0,"Off"],[1,"Breeze"],[2,"Strong"],[3,"Storm"]]);row("Earthquake","quake",[[0,"Off"],[1,"Small"],[2,"Big"],[3,"Huge"]]);
- row("Time of day","sky",[[0,"Day"],[1,"Sunset"],[2,"Night"]]);row("Weather","weather",[[0,"Clear"],[1,"Rain"],[2,"Snow"]]);row("Pieces","long",[[true,"No length limit"]]);row("Money","money",[[true,"Unlimited money"]]);row("Strain","nums",[[true,"Show strain %"]]);
+ row("Time of day","sky",[[0,"Day"],[1,"Sunset"],[2,"Night"]]);row("Weather","weather",[[0,"Clear"],[1,"Rain"],[2,"Snow"]]);row("Pieces","long",[[true,"No length limit"]]);row("Money","money",[[true,"Unlimited money"]]);row("Pillars","piers",[[true,"Unlimited pillars"]]);row("Strain","nums",[[true,"Show strain %"]]);
  const w=document.createElement("button");w.type="button";w.className="w";w.id="dbgbreak";{const h=document.createElement("h4");h.textContent="Crash";P.append(h)}w.textContent="Break the bridge now";w.disabled=true;w.onclick=()=>{if(!sim||sim.done)return;const l=sim.E.filter(e=>!e.bit&&Math.abs(e.a.x+e.b.x)<36).sort((a,b)=>b.use-a.use),d=l.find(e=>e.mat==="deck");for(const e of new Set([d,...l.slice(0,4)]))if(e&&sim.E.includes(e))snapLink(sim,e)};P.append(w);
  /* one undo brings your own bridge back */
  {const h=document.createElement("h4"),d=document.createElement("div"),E=EXAMPLES,girders=l=>l.map(q=>[...q.slice(0,4),q[4]==="steel"?"girder":q[4]]),woods=l=>l.map(q=>[...q.slice(0,4),q[4]==="steel"?"wood":q[4]]);h.textContent="Load a test bridge";d.className="g";
@@ -1975,9 +1975,9 @@ let snowed=false;
   for(const[t,l]of M_?[["Example",M_.try.map(([a,b,c,d,m])=>[a-HALF,b,c-HALF,d,m])],["Nothing",[]]]:[["Strongest",best(9,6)],["2nd strongest",best(10,4)],["3rd strongest",best(8,6,[[0,0,-8,6]])],["Strong arch",girders(E["Steel arch"])],["Truss",E["Warren truss"]],["Cables",E["Cable-stayed"]],["Suspension",E["Suspension"]],["Weak truss",E["Through truss"]],["Weak wood",woods(E["Warren truss"])],["Nothing",[]]]){const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>{if(sim)stop();clipDrop();cancel();const was=snapshot(),past=history.slice();window.heavyCrossing.build(l);history=[...past,was];future=[];broke=null;redo()};d.append(b)}
   $("#dbgp .top").after(h,d)}
  /* money goes first, where it can't be missed */
- {const m=all.find(([,k])=>k==="money")[0].parentNode;$("#dbgp .top").after(m.previousElementSibling,m)}
+ {const m=all.find(([,k])=>k==="money")[0].parentNode;const p=all.find(([,k])=>k==="piers")[0].parentNode;$("#dbgp .top").after(m.previousElementSibling,m,p.previousElementSibling,p)}
  /* each option gets its own box. The empty dashed boxes are room for later ones */
- [...P.querySelectorAll("h4")].forEach((h,i)=>{const b=document.createElement("div"),d=h.nextElementSibling;b.className=i>1?"s":"s wide";h.before(b);b.append(h,d)});for(let i=0;i<1;i++){const b=document.createElement("div");b.className="s free";b.setAttribute("aria-hidden","true");P.append(b)}
+ [...P.querySelectorAll("h4")].forEach((h,i)=>{const b=document.createElement("div"),d=h.nextElementSibling;b.className=i===2?"s wide":"s";h.before(b);b.append(h,d)});for(let i=0;i<1;i++){const b=document.createElement("div");b.className="s free";b.setAttribute("aria-hidden","true");P.append(b)}
  $("#dbg").onclick=()=>open(P.hidden);$("#dbgx").onclick=()=>{if(sim&&dbg.train)stop();Object.assign(dbg,DBG0);bodies=null;set("time",1)};addEventListener("keydown",e=>{if(e.key==="Escape")open(false)});P.addEventListener("recall",()=>{bodies=null;set("time",dbg.time)});show();ui()}
 /* the bridge survives a reload of this tab. Closing the tab still clears it */
 const BRIDGE="hc-bridge"+(M_?"-"+NAMED[WHICH-1][0]:"");
