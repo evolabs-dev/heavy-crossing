@@ -459,11 +459,12 @@ function clips(a,b){if([a,b].some(p=>!fixedAt(p)&&depth(p.x,p.y)>GRAZE))return t
  for(let i=1;i<n;i++)if(depth(a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n)>lim&&++hits>2)return true;return false}
 /* an arch beam bulges upward between its two ends and is built from short stiff lengths */
 /* which way a new arch curves: under hangs below its two ends, over rises above them */
-/* an arch curves to the side you build it on: above the track it goes over, below it goes under. Swing the pointer well to one
-   side while dragging and it curves that way instead. archDown is only set for copies and test bridges */
+/* an arch built above the track always curves up over it. Below the track it curves down, unless the pointer is swung
+   well above it while dragging. From track to track it curves up (or down on a map with nothing above).
+   archDown is only set for copies and test bridges */
 let archDown=null,trail=[];
-function autoDown(a,b){let far=0;if(Math.abs(b.x-a.x)>1)for(const p of trail){const u=(p.x-a.x)/(b.x-a.x);if(u>.05&&u<.95){const d=p.y-(a.y+(b.y-a.y)*u);if(Math.abs(d)>Math.abs(far))far=d}}
- if(Math.abs(far)>1.5)return far>0;const y=(a.y+b.y)/2;return Math.abs(y)>.01?y>0:!!PLAY.under}
+function autoDown(a,b){if(PLAY.above)return false;if(PLAY.under)return true;const y=(a.y+b.y)/2;if(y<-.01)return false;let far=0;if(Math.abs(b.x-a.x)>1)for(const p of trail){const u=(p.x-a.x)/(b.x-a.x);if(u>.05&&u<.95){const d=p.y-(a.y+(b.y-a.y)*u);if(Math.abs(d)>Math.abs(far))far=d}}
+ return y>.01?!(far<-1.5):far>1.5}
 const curved=(o,f)=>{const was=archDown;archDown=!!o.down;try{return f()}finally{archDown=was}};
 function archPoints(a,b){const rise=((archDown===null?autoDown(a,b):archDown)?-.2:.2)*dist(a,b),p=[];for(let i=0;i<=ARCH_N;i++){const u=i/ARCH_N;p.push({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u-4*rise*u*(1-u)})}return p}
 const archSegs=(a,b)=>{const p=archPoints(a,b);return p.slice(1).map((q,i)=>[p[i],q])};
