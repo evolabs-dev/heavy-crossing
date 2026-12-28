@@ -58,8 +58,13 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 #mapb{position:absolute;right:calc(max(12px,env(safe-area-inset-right)) + 122px);top:18px;padding:0 16px;background:rgba(18,28,34,.55);border:1px solid rgba(255,255,255,.16);border-radius:22px;font-size:14px}
 #rule{left:50%;top:14px;transform:translateX(-50%);max-width:min(560px,46vw);padding:9px 16px;font-size:15px;line-height:1.35;text-align:center;background:rgba(120,34,24,.88)}#rule b{display:block;font-size:17px}#tools button.off{opacity:.38;cursor:not-allowed}#tools button.off small{color:#ffb3a6}
 #maps{left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94vw);max-height:90vh;overflow:auto;padding:14px 16px 16px;background:rgba(16,24,30,.94);z-index:7}#maps .top{display:flex;align-items:center;justify-content:space-between;font-size:20px}#maps .top button{padding:0 14px;background:rgba(255,255,255,.14)}#maps .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:10px}#maps .g button{min-height:62px;text-align:left;padding:10px 12px;background:rgba(255,255,255,.09);font-size:16px}#maps .g small{display:block;font-size:13px;font-weight:400;opacity:.8;margin-top:6px;line-height:1.3}#maps .g button[aria-current="true"]{background:#ffb43a;color:#201500}
+#savesb{position:absolute;right:calc(max(12px,env(safe-area-inset-right)) + 196px);top:18px;padding:0 16px;background:rgba(18,28,34,.55);border:1px solid rgba(255,255,255,.16);border-radius:22px;font-size:14px}
+#savename{box-sizing:border-box;width:100%;min-height:44px;margin-top:10px;padding:0 12px;font:16px "Segoe UI",Roboto,sans-serif;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:10px}#saves .card b{overflow-wrap:anywhere}
+#dbgp .g button.tog{display:flex;align-items:center;gap:10px;text-align:left;min-height:48px;padding:0 10px}#dbgp .tog .sl{flex:none;margin:0}#dbgp .tog em{margin-left:auto;font-style:normal;opacity:.8}#dbgp .tog[aria-checked="true"] .sl{background:#ffb43a}#dbgp .tog[aria-checked="true"] .sl i{transform:translateX(22px)}
 #next{width:100%;margin-top:12px;font-size:15px;background:#ffb43a;color:#241700}#next:not([hidden])+#back{background:rgba(255,255,255,.16);color:#fff}
 #wait{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;background:#10181d;z-index:8}
+#saves{left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94vw);max-height:90vh;overflow:auto;padding:14px 16px 16px;background:rgba(16,24,30,.94);z-index:7}#saves .top{display:flex;align-items:center;justify-content:space-between;font-size:20px}#saves .top button{padding:0 14px;background:rgba(255,255,255,.14)}#saveit{width:100%;margin-top:10px;font-size:16px;background:#ffb43a;color:#241700}#saveit:disabled{opacity:.4;cursor:default}#savemsg{margin:8px 0 0;font-size:14px;opacity:.85}#savemsg:empty{display:none}
+#saves .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:10px}#saves .card{padding:10px;border-radius:12px;background:rgba(255,255,255,.07)}#saves .card svg{width:100%;height:64px;margin:0 0 6px;stroke-width:2;background:rgba(0,0,0,.25);border-radius:8px}#saves .card line{vector-effect:non-scaling-stroke}#saves .card b{display:block;font-size:16px}#saves .card small{display:block;font-size:13px;opacity:.8;margin-top:2px}#saves .row{display:flex;gap:6px;margin-top:8px}#saves .row button{flex:1;background:rgba(255,255,255,.14)}#saves .row button.sure{background:#a3352a}
 [hidden]{display:none!important}
 @media (orientation:portrait){#turn{display:block}#tools{width:calc(100vw - 12px)}#tools button,#tools .mat{flex:1 1 0;min-width:0;padding:5px 1px}#tools b{font-size:11px}#tools small{font-size:10px}.sw{width:80%}}
 #mix{left:50%;transform:translateX(-50%);bottom:112px;width:min(340px,calc(100vw - 16px));max-height:calc(100vh - 190px);overflow-y:auto;padding:10px 14px 12px;background:rgba(16,24,30,.92);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.35);z-index:5}#mix[hidden]{display:none}
@@ -107,7 +112,9 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 <div class="hud" id="clip" hidden><span id="clipmsg"></span><div id="clipbtns"><button type="button" id="rotl" title="Turn left">&#8634; Turn</button><button type="button" id="rotr" title="Turn right (R)">Turn &#8635;</button><button type="button" id="flip" title="Mirror (F)">Flip</button><button type="button" id="reclip">New pick</button><button type="button" id="cliped">Done</button></div></div>
 <div class="hud" id="end" role="dialog" aria-labelledby="et" hidden><h2 id="et"></h2><div id="stars" aria-hidden="true"></div><div id="em"></div><div id="rows"></div><button type="button" id="next" hidden>Next map</button><button type="button" id="back">Keep building</button></div>
 <button type="button" id="mapb" aria-haspopup="dialog" aria-expanded="false">Maps</button>
+<button type="button" id="savesb" aria-haspopup="dialog" aria-expanded="false" title="Save or load a bridge">My bridges</button>
 <div class="hud" id="maps" role="dialog" aria-label="Pick a map" hidden><div class="top"><b>Pick a map</b><button type="button" id="mapx">Close</button></div><div class="g"></div></div>
+<div class="hud" id="saves" role="dialog" aria-label="My bridges" hidden><div class="top"><b>My bridges</b><button type="button" id="savex">Close</button></div><input id="savename" type="text" maxlength="40" placeholder="Name your bridge" aria-label="Name your bridge" autocomplete="off"><button type="button" id="saveit">Save this bridge</button><p id="savemsg" role="status"></p><div class="g"></div></div>
 <div id="wait" hidden>Loading the map</div>
 </div>
 <script>
@@ -167,7 +174,7 @@ const LAKE=6,WHICH=(()=>{let v=null;try{v=new URLSearchParams(location.search).g
 const HALF=M_?M_.w/2:20,LOW=6,WATER=9.5,NEAR=M_?(M_.pool??1e3):14.5,PIER=M_?1e3:7,PANEL=4,BUDGET=PLAY.budget||75000,TAU=Math.PI*2,WAG0=PLAY.wagons||15,DEEPEST=M_?Math.max(...M_.g.map(p=>p[1])):NEAR;/* the budget is a hard limit. free is only on while a test bridge is being loaded from the debug menu */
 let free=false;
 /* debug menu: settings for testing, back to normal on every reload */
-const DBG0={speed:1,weight:1,time:1,train:0,wind:0,quake:0,nums:false,long:false,sky:M_&&M_.sky||0,weather:M_&&M_.weather||0},dbg={...DBG0};let recalled=false;
+const DBG0={speed:1,weight:1,time:1,train:0,wind:0,quake:0,nums:false,long:false,money:false,sky:M_&&M_.sky||0,weather:M_&&M_.weather||0},dbg={...DBG0};let recalled=false;
 /* price per metre, longest piece, mass per metre, stiffness, breaking force, and the length where pushing starts to buckle it */
 const MAT={
  wood :{price:150,max:10,kg:80, EA:17e6, S:4.5e5,Lc:6},
@@ -473,12 +480,12 @@ const valueOf=(a,b,mat)=>mat==="arch"?archSegs(a,b).reduce((s,[p,q])=>s+price(p,
 const barred=t=>!!(MAT[t]&&(PLAY.only&&!PLAY.only.includes(t)||PLAY.ban&&PLAY.ban.includes(t)));
 const pieces=()=>{const seen=new Set();let n=0;for(const m of beams)if(m.mat!=="deck"&&!(m.g&&seen.has(m.g))){n++;if(m.g)seen.add(m.g)}return n};
 const ruleSays=()=>{const t=PLAY.why?PLAY.why:"",n=(M_&&M_.no||[]).join(". ");return n+(t?". "+t+".":n?".":"")};
-const broke_=v=>!free&&cost()+v>BUDGET;
+const broke_=v=>!free&&!dbg.money&&cost()+v>BUDGET;
 function problem(a,b){if(barred(tool))return(PLAY.why||"that can't be used here").toLowerCase();const pts=tool==="arch"&&(PLAY.above||PLAY.under)?archPoints(a,b):[a,b];/* the fixed points are part of the ground, so they can always be used */
  if(PLAY.above&&pts.concat(a,b).some(p=>p.y>.6&&!fixedAt(p)))return"nothing can go below the track here";if(PLAY.under&&pts.concat(a,b).some(p=>p.y<-.6))return"nothing can go above the track here";
  if(PLAY.hang&&!PULL[tool]&&[a,b].some(p=>Math.abs(p.x)<HALF-.6))return"only cables can go out over the gap";
  if(broke_(valueOf(a,b,tool)))return"not enough money";
- if(PLAY.max&&pieces()>=PLAY.max)return"only "+PLAY.max+" pieces on this map";if(PLAY.long&&tool!=="arch"&&dist(a,b)>PLAY.long+.01)return"too long for this map";if(tool==="arch"){if(dist(a,b)<4)return"too short";if(Math.abs(a.x-b.x)<3)return"too steep for an arch";
+ if(PLAY.max&&pieces()>=PLAY.max)return"only "+PLAY.max+" pieces on this map";if(PLAY.long&&!dbg.long&&tool!=="arch"&&dist(a,b)>PLAY.long+.01)return"too long for this map";if(tool==="arch"){if(dist(a,b)<4)return"too short";if(Math.abs(a.x-b.x)<3)return"too steep for an arch";
   if(archSegs(a,b).some(([p,q])=>clips(p,q)))return"goes through rock";
   if(a.joint&&b.joint&&beams.some(m=>m.ends&&m.ends.includes(a.joint)&&m.ends.includes(b.joint)))return"already there";return null}
  if(dist(a,b)<.5)return"too short";
@@ -597,7 +604,7 @@ function crash(S){const out=S.near.filter(c=>c.fall&&!c.gone);for(const c of out
 const cl=v=>Math.max(0,Math.min(1,v));
 function score(S){const own=S.E.filter(e=>e.mat!=="deck"&&!e.bit),all=S.E.filter(e=>!e.bit),worst=S.first?1:Math.max(...all.map(e=>e.peak)),avg=own.length?own.reduce((s,e)=>s+e.peak,0)/own.length:0;
  const parts=[["Strength",47,cl((1-worst)/.45)],["Low sag",27,cl(1-(S.sag-.3)/1)],["Load shared",13,cl(avg/worst/.5)],["Steady",13,cl(1-(S.shake-.45)/2)]].map(([n,m,v])=>[n,m,Math.round(m*v)]);
- const total=parts.reduce((s,p)=>s+p[2],0);const top=all.reduce((a,e)=>e.peak>a.peak?e:a,all[0]);return{held:true,top:top.src,topMat:top.mat,share:worst?avg/worst:1,win:total>=70&&cost()<=BUDGET,overspent:cost()>BUDGET,total,parts,worst,sag:S.sag,shake:S.shake,cost:cost()}}
+ const total=parts.reduce((s,p)=>s+p[2],0);const top=all.reduce((a,e)=>e.peak>a.peak?e:a,all[0]);return{held:true,top:top.src,topMat:top.mat,share:worst?avg/worst:1,win:total>=70&&(dbg.money||cost()<=BUDGET),overspent:!dbg.money&&cost()>BUDGET,total,parts,worst,sag:S.sag,shake:S.shake,cost:cost()}}
 
 /* ---------- drawing ---------- */
 function line(a,b,w,col){g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}
@@ -839,7 +846,7 @@ function structures(deep){
    then fades again */
 let dots=null;const lit=new Map();
 function drawGrid(){const pier=tool==="pier"&&cursor;if(!start&&!pier){lit.clear();return}
- const key=[scale,ox,oy,cv.width,cv.height,dpr,tool,start?start.x+"/"+start.y:"",dbg.long,archDown,beams.length,joints.length].join();
+ const key=[scale,ox,oy,cv.width,cv.height,dpr,tool,start?start.x+"/"+start.y:"",dbg.long,dbg.money,archDown,beams.length,joints.length].join();
  if(!dots||dots.key!==key){const o=dots&&dots.o||mk(1,1);o.width=cv.width;o.height=cv.height;const c=o.getContext("2d"),r=Math.max(2.6,Math.min(6,scale*.11)),w=Math.max(1.2,r*.4);dots={key,o};c.setTransform(dpr,0,0,dpr,0,0);c.beginPath();
   for(let i=-Math.ceil(30/grid);i*grid<=30;i++)for(let k=-Math.ceil(14/grid);k*grid<DEEPEST-.3;k++){const p={x:i*grid,y:k*grid};if(!k||nearestJoint(p,.6)||(pier?pierProblem(p):problem(start,p)||longest()+.01<dist(start,p)))continue;const a=ox+p.x*scale,b=oy+p.y*scale;c.moveTo(a+r,b);c.arc(a,b,r,0,TAU)}
   c.lineWidth=w+1.8;c.strokeStyle="rgba(12,18,24,.38)";c.stroke();c.lineWidth=w;c.strokeStyle="rgba(255,255,255,.8)";c.stroke()}
@@ -876,7 +883,7 @@ function draw(){
  let label=null;
  if(tool==="copy"){if(sel){g.fillStyle="rgba(255,194,61,.16)";g.strokeStyle="#ffc23d";g.lineWidth=2/scale;const x=Math.min(sel.a.x,sel.b.x),y=Math.min(sel.a.y,sel.b.y),bw=Math.abs(sel.a.x-sel.b.x),bh=Math.abs(sel.a.y-sel.b.y);g.fillRect(x,y,bw,bh);g.strokeRect(x,y,bw,bh)}
   else if(clip&&cursor){let total=0;for(const o of ghost(cursor)){const f=fits(o),segs=o.mat==="arch"?curved(o,()=>archSegs(f.a,f.b)):[[f.a,f.b]];if(!f.bad)total+=valueOf(f.a,f.b,o.mat);segs.forEach(([p,q])=>{g.globalAlpha=.6;piece(p,q,o.mat);if(f.bad){g.globalAlpha=.7;line(p,q,.22,"#ff4a3a")}g.globalAlpha=1})}
-   label=[cursor,money(total),cost()+total>BUDGET?"not enough money":"paste",cost()+total>BUDGET]}}
+   label=[cursor,money(total),!dbg.money&&cost()+total>BUDGET?"not enough money":"paste",!dbg.money&&cost()+total>BUDGET]}}
  if(tool==="delete"&&cursor){const i=pick(cursor),j=pickPier(cursor);g.globalAlpha=.75;g.lineCap="round";if(i>=0){const g_=beams[i].g;(g_?beams.filter(m=>m.g===g_):[beams[i]]).forEach(m=>line(m.a,m.b,.4,"#ff3b2a"))}else if(j){g.lineCap="butt";line(j,{x:j.x,y:bedAt(j.x)},1.2,"#ff3b2a")}g.globalAlpha=1}
  if(tool==="pier"&&cursor){const p=pierSpot(cursor),bad=pierProblem(p);if(p.y>-1){g.globalAlpha=.7;pierShape(p);if(bad){g.lineCap="butt";line(p,{x:p.x,y:bedAt(p.x)},1.2,"rgba(255,70,55,.75)")}g.globalAlpha=1;
    label=[p,money(pierPrice(p)),bad||"concrete pier",bad]}}
@@ -1835,8 +1842,8 @@ return{begin,sheet,back,air,field,lean,groundAt,corners};
 
 /* ---------- controls ---------- */
 const ICON={play:'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>',stop:'<svg viewBox="0 0 24 24"><path d="M7 7h10v10H7z"/></svg>'};
-function ui(){if(!sim)remember();const c=cost();$("#undo").disabled=!history.length;$("#redo").disabled=!future.length;$("#clear").disabled=!beams.some(m=>m.mat!=="deck")&&!joints.some(j=>j.pier);$("#hint").hidden=!!sim||tool!=="delete";$("#clip").hidden=!!sim||tool!=="copy";$("#clipmsg").textContent=clip?clipNote+"Tap to paste. An end snaps onto any joint nearby.":"Drag a box around the pieces to copy (or tap one).";["rotl","rotr","flip","reclip"].forEach(k=>$("#"+k).hidden=!clip);const bust=c>BUDGET;$("#goal").textContent="Budget "+money(BUDGET);$("#goal").hidden=bust;$("#left").textContent=money(BUDGET-c)+(bust?"":" left");$("#over100").hidden=!bust;$("#dbgbreak").disabled=!sim||!!sim.done;$("#money").classList.toggle("neg",bust);$("#bar i").style.width=100*cl(1-c/BUDGET)+"%";
- $("#tools").hidden=!!sim;$("#carts").hidden=!sim;$("#fast").hidden=!sim;$("#money").hidden=!!sim;$("#mapb").hidden=!!sim;$("#rule").hidden=!!sim||!(M_&&M_.no);$("#go").innerHTML=sim?ICON.stop:ICON.play;$("#go").setAttribute("aria-label",sim?"Stop the test":"Test the bridge");$("#go").title=sim?"Stop":"Test";$("#end").hidden=!(sim&&sim.shown)}
+function ui(){if(!sim)remember();const c=cost();$("#undo").disabled=!history.length;$("#redo").disabled=!future.length;$("#clear").disabled=!beams.some(m=>m.mat!=="deck")&&!joints.some(j=>j.pier);$("#hint").hidden=!!sim||tool!=="delete";$("#clip").hidden=!!sim||tool!=="copy";$("#clipmsg").textContent=clip?clipNote+"Tap to paste. An end snaps onto any joint nearby.":"Drag a box around the pieces to copy (or tap one).";["rotl","rotr","flip","reclip"].forEach(k=>$("#"+k).hidden=!clip);const bust=!dbg.money&&c>BUDGET;$("#goal").textContent=dbg.money?"Unlimited money":"Budget "+money(BUDGET);$("#goal").hidden=bust;$("#left").textContent=dbg.money?money(c)+" spent":money(BUDGET-c)+(bust?"":" left");$("#over100").hidden=!bust;$("#dbgbreak").disabled=!sim||!!sim.done;$("#money").classList.toggle("neg",bust);$("#bar i").style.width=(dbg.money?100:100*cl(1-c/BUDGET))+"%";
+ $("#tools").hidden=!!sim;$("#carts").hidden=!sim;$("#fast").hidden=!sim;$("#money").hidden=!!sim;$("#mapb").hidden=!!sim;$("#savesb").hidden=!!sim;$("#rule").hidden=!!sim||!(M_&&M_.no);$("#go").innerHTML=sim?ICON.stop:ICON.play;$("#go").setAttribute("aria-label",sim?"Stop the test":"Test the bridge");$("#go").title=sim?"Stop":"Test";$("#end").hidden=!(sim&&sim.shown)}
 function pips(){$("#over").textContent=sim.over.toLocaleString("en")+" of "+WAGONS.toLocaleString("en")+" wagons over";[...$("#pips").children].forEach((e,i)=>e.className=i<Math.floor(sim.over/WAGONS*15+1e-9)?"on":"")}
 const at=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left-ox)/scale,y:(e.clientY-r.top-oy)/scale}};
 const redo=()=>{ui();draw()},cancel=()=>{start=down=null};
@@ -1912,7 +1919,7 @@ function finish(){const r=sim.done;sim.shown=true;
  r.win?sfx.win(stars):sfx.fail();
  $("#next").hidden=!(r.win&&WHICH<NAMED.length);$("#stars").innerHTML=[1,2,3].map(n=>'<span class="'+(n<=stars?"on":"")+'">&#9733;</span>').join("");
  $("#em").innerHTML=check(r.held,r.held?"The whole train crossed":sim.over.toLocaleString("en")+" of "+WAGONS.toLocaleString("en")+" wagons got across")
-  +(r.held?check(!r.overspent,r.overspent?"Spent "+money(r.cost-BUDGET)+" over the "+money(BUDGET)+" budget":"Cost "+money(r.cost)+", within the budget")+check(r.total>=70,"Score "+r.total+" out of 100 (70 to pass)"):"")
+  +(r.held?check(!r.overspent,r.overspent?"Spent "+money(r.cost-BUDGET)+" over the "+money(BUDGET)+" budget":"Cost "+money(r.cost)+(dbg.money?" (unlimited money is on)":", within the budget"))+check(r.total>=70,"Score "+r.total+" out of 100 (70 to pass)"):"")
   +(r.win&&stars<3?'<p>'+(stars===1?"Score 85 for two stars.":"Score 100 for three stars.")+"</p>":"");
  if(!r.held){$("#rows").innerHTML='<div class="r low"><em>'+(sim.first?"First to break: "+WHAT[sim.first.mat]:"The track got too steep")+'</em><small class="tip">Try: '+(!sim.first?"Hold up the track where it dipped, from any of the white rings.":sim.first.mat==="deck"?"The track can't span that far by itself. Put a support under the joint that's marked red.":PULL[sim.first.mat]?"Add more cables or rods so each carries less. They only pull, so they can't push anything up.":"Brace it near the piece marked red. Shorter pieces and triangles are much stronger"+(sim.first.mat==="wood"?", or swap it for steel.":"."))+"</small></div>";ui();return}
  const worstGap=Math.max(...r.parts.map(p=>p[1]-p[2]));let flagged=false;
@@ -1954,12 +1961,12 @@ const EXAMPLES={
 window.heavyCrossing.examples=EXAMPLES;
 let snowed=false;
 /* debug menu */
-{const P=$("#dbgp"),all=[],row=(title,key,opts)=>{const h=document.createElement("h4"),d=document.createElement("div");h.textContent=title;d.className="g";for(const[v,t]of opts){const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>set(key,typeof DBG0[key]==="boolean"?!dbg[key]:v);all.push([b,key,v]);d.append(b)}P.append(h,d)},
- show=()=>{for(const[b,k,v]of all)b.setAttribute("aria-pressed",dbg[k]===v);$("#dbg").classList.toggle("on",Object.keys(DBG0).some(k=>dbg[k]!==DBG0[k]))},
+{const P=$("#dbgp"),all=[],row=(title,key,opts)=>{const h=document.createElement("h4"),d=document.createElement("div");h.textContent=title;d.className="g";for(const[v,t]of opts){const b=document.createElement("button");b.type="button";if(typeof DBG0[key]==="boolean"){b.className="tog";b.setAttribute("role","switch");b.innerHTML='<span class="sl" aria-hidden="true"><i></i></span><span></span><em></em>';b.children[1].textContent=t}else b.textContent=t;b.onclick=()=>set(key,typeof DBG0[key]==="boolean"?!dbg[key]:v);all.push([b,key,v]);d.append(b)}P.append(h,d)},
+ show=()=>{for(const[b,k,v]of all){if(b.className==="tog"){b.setAttribute("aria-checked",dbg[k]);b.children[2].textContent=dbg[k]?"On":"Off"}else b.setAttribute("aria-pressed",dbg[k]===v)}$("#dbg").classList.toggle("on",Object.keys(DBG0).some(k=>dbg[k]!==DBG0[k]))},
  set=(k,v)=>{const heavy=dbg.weight;if(k==="train"&&sim)stop();dbg[k]=v;if(WAGONS!==(dbg.train||WAG0)){WAGONS=dbg.train||WAG0;parked=null;bodies=null}if(dbg.weight!==heavy)bodies=null;if((dbg.weather===2)!==(snowed===true)){snowed=dbg.weather===2;bg=null}show();redo()},open=o=>{P.hidden=!o;$("#dbg").setAttribute("aria-expanded",o)};
  row("Train weight","weight",[1,2,3,5,10,25,50,100].map(v=>[v,v+"x"]));row("Long train: 1 t, 2 t, 3 t and so on","train",[[0,"Off"],[50,"50"],[100,"100"],[250,"250"],[500,"500"],[1000,"1,000"]]);row("Train speed","speed",[[.5,"0.5x"],[1,"1x"],[2,"2x"],[3,"3x"],[5,"5x"]]);row("Slow motion","time",[[.1,"Very slow"],[.3,"Slow"],[1,"Off"]]);
  row("Wind","wind",[[0,"Off"],[1,"Breeze"],[2,"Strong"],[3,"Storm"]]);row("Earthquake","quake",[[0,"Off"],[1,"Small"],[2,"Big"],[3,"Huge"]]);
- row("Time of day","sky",[[0,"Day"],[1,"Sunset"],[2,"Night"]]);row("Weather","weather",[[0,"Clear"],[1,"Rain"],[2,"Snow"]]);row("Pieces","long",[[true,"No length limit"]]);row("Strain","nums",[[true,"Show strain %"]]);
+ row("Time of day","sky",[[0,"Day"],[1,"Sunset"],[2,"Night"]]);row("Weather","weather",[[0,"Clear"],[1,"Rain"],[2,"Snow"]]);row("Pieces","long",[[true,"No length limit"]]);row("Money","money",[[true,"Unlimited money"]]);row("Strain","nums",[[true,"Show strain %"]]);
  const w=document.createElement("button");w.type="button";w.className="w";w.id="dbgbreak";{const h=document.createElement("h4");h.textContent="Crash";P.append(h)}w.textContent="Break the bridge now";w.disabled=true;w.onclick=()=>{if(!sim||sim.done)return;const l=sim.E.filter(e=>!e.bit&&Math.abs(e.a.x+e.b.x)<36).sort((a,b)=>b.use-a.use),d=l.find(e=>e.mat==="deck");for(const e of new Set([d,...l.slice(0,4)]))if(e&&sim.E.includes(e))snapLink(sim,e)};P.append(w);
  /* one undo brings your own bridge back */
  {const h=document.createElement("h4"),d=document.createElement("div"),E=EXAMPLES,girders=l=>l.map(q=>[...q.slice(0,4),q[4]==="steel"?"girder":q[4]]),woods=l=>l.map(q=>[...q.slice(0,4),q[4]==="steel"?"wood":q[4]]);h.textContent="Load a test bridge";d.className="g";
@@ -1967,20 +1974,44 @@ let snowed=false;
   const best=(x,y,extra=[])=>[[-x,y,0,0,"pier"],[x,y,0,0,"pier"],...mirror([[-16,0,-20,6],[-16,0,-x,y],[-12,0,-20,6],[-12,0,-x,y],[-8,0,-x,y],[-4,0,-1,PIER],[-4,0,1,PIER],[-4,0,-x,y],[0,0,-1,PIER],...extra].map(q=>[...q,"girder"]))];
   for(const[t,l]of M_?[["Example",M_.try.map(([a,b,c,d,m])=>[a-HALF,b,c-HALF,d,m])],["Nothing",[]]]:[["Strongest",best(9,6)],["2nd strongest",best(10,4)],["3rd strongest",best(8,6,[[0,0,-8,6]])],["Strong arch",girders(E["Steel arch"])],["Truss",E["Warren truss"]],["Cables",E["Cable-stayed"]],["Suspension",E["Suspension"]],["Weak truss",E["Through truss"]],["Weak wood",woods(E["Warren truss"])],["Nothing",[]]]){const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>{if(sim)stop();clipDrop();cancel();const was=snapshot(),past=history.slice();window.heavyCrossing.build(l);history=[...past,was];future=[];broke=null;redo()};d.append(b)}
   $("#dbgp .top").after(h,d)}
+ /* money goes first, where it can't be missed */
+ {const m=all.find(([,k])=>k==="money")[0].parentNode;$("#dbgp .top").after(m.previousElementSibling,m)}
  /* each option gets its own box. The empty dashed boxes are room for later ones */
- [...P.querySelectorAll("h4")].forEach((h,i)=>{const b=document.createElement("div"),d=h.nextElementSibling;b.className=i?"s":"s wide";h.before(b);b.append(h,d)});for(let i=0;i<3;i++){const b=document.createElement("div");b.className="s free";b.setAttribute("aria-hidden","true");P.append(b)}
+ [...P.querySelectorAll("h4")].forEach((h,i)=>{const b=document.createElement("div"),d=h.nextElementSibling;b.className=i>1?"s":"s wide";h.before(b);b.append(h,d)});for(let i=0;i<1;i++){const b=document.createElement("div");b.className="s free";b.setAttribute("aria-hidden","true");P.append(b)}
  $("#dbg").onclick=()=>open(P.hidden);$("#dbgx").onclick=()=>{if(sim&&dbg.train)stop();Object.assign(dbg,DBG0);bodies=null;set("time",1)};addEventListener("keydown",e=>{if(e.key==="Escape")open(false)});P.addEventListener("recall",()=>{bodies=null;set("time",dbg.time)});show();ui()}
 /* the bridge survives a reload of this tab. Closing the tab still clears it */
 const BRIDGE="hc-bridge"+(M_?"-"+NAMED[WHICH-1][0]:"");
-function remember(){if(!recalled)return;try{const all=joints.map(j=>({x:j.x,y:j.y,fixed:j.fixed,node:j.node,split:j.split,pier:j.pier,at:anchors.indexOf(j)})),n=j=>joints.indexOf(j);
- sessionStorage.setItem(BRIDGE,JSON.stringify({j:all,b:beams.map(m=>({a:n(m.a),b:n(m.b),mat:m.mat,g:m.g,e:m.ends&&m.ends.map(n)}))}))}catch{}}
-{try{const v=JSON.parse(sessionStorage.getItem(BRIDGE));if(v){const J=v.j.map(({at,...j})=>at>=0?anchors[at]:j),B=v.b.map(m=>{const o={a:J[m.a],b:J[m.b],mat:m.mat};if(m.g){o.g=m.g;archId=Math.max(archId,m.g)}if(m.e)o.ends=m.e.map(i=>J[i]);if(!o.a||!o.b||!MAT[o.mat])throw 0;return o});if(anchors.every(a=>J.includes(a))&&B.some(m=>m.mat==="deck")){joints=J;beams=B}}}catch{}
+/* a bridge as plain data and back again. Attachment points are stored by their number on the map */
+function pack(){const n=j=>joints.indexOf(j);return{j:joints.map(j=>({x:j.x,y:j.y,fixed:j.fixed,node:j.node,split:j.split,pier:j.pier,at:anchors.indexOf(j)})),b:beams.map(m=>({a:n(m.a),b:n(m.b),mat:m.mat,g:m.g,e:m.ends&&m.ends.map(n)}))}}
+function unpack(v){try{const J=v.j.map(({at,...j})=>at>=0?anchors[at]:j),B=v.b.map(m=>{const o={a:J[m.a],b:J[m.b],mat:m.mat};if(m.g){o.g=m.g;archId=Math.max(archId,m.g)}if(m.e)o.ends=m.e.map(i=>J[i]);if(!o.a||!o.b||!MAT[o.mat])throw 0;return o});return anchors.every(a=>J.includes(a))&&B.some(m=>m.mat==="deck")?{joints:J,beams:B}:null}catch{return null}}
+function remember(){if(!recalled)return;try{sessionStorage.setItem(BRIDGE,JSON.stringify(pack()))}catch{}}
+{try{const v=unpack(JSON.parse(sessionStorage.getItem(BRIDGE)));if(v){joints=v.joints;beams=v.beams}}catch{}
  try{const v=JSON.parse(sessionStorage.getItem("hc-dbg"));sessionStorage.removeItem("hc-dbg");if(v){for(const k in DBG0)if(typeof v[k]===typeof DBG0[k])dbg[k]=v[k];$("#dbgp").dispatchEvent(new Event("recall"))}}catch{}
  recalled=true;redo()}
 /* on this computer only: when the game file changes and its code is sound, load it by itself. Never in the middle of a run or with a piece in hand */
 if(location.hostname==="localhost"){let have=null,next=null,due=false;const mark=t=>{let h=t.length;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h},sound=t=>{try{for(const m of t.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(m[1]);return/<\/html>\s*$/.test(t)}catch{return false}};
  const look=async()=>{try{if(!due){const r=await fetch(location.pathname,{cache:"no-store"});if(r.ok){const t=await r.text(),v=mark(t);if(have===null)have=v;else if(v!==have&&v===next)due=sound(t);next=v}}
   if(due&&!sim&&!start&&!down&&!clip&&!sel&&!fingers.size){remember();sessionStorage.setItem("hc-dbg",JSON.stringify(dbg));location.reload();return}}catch{}setTimeout(look,due?700:4000)};look()}
+/* My bridges: saved in this browser, a list for each map, until you delete them */
+{const P=$("#saves"),list=$("#saves .g"),msg=$("#savemsg"),KEY=BRIDGE.replace("bridge","saves");
+ const read=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch{return[]}},write=v=>{try{localStorage.setItem(KEY,JSON.stringify(v));return true}catch{msg.textContent="Couldn't save. This browser won't keep it.";return false}};
+ const COL={wood:"#d09a62",steel:"#c3ced6",girder:"#7f96c4",cable:"#e8eef2",rod:"#8fa0aa",arch:"#5fc0a0",deck:"#ffb43a"};
+ /* a small line drawing, so you can tell your bridges apart */
+ const picture=d=>{const NS="http://www.w3.org/2000/svg",S=document.createElementNS(NS,"svg"),xs=[],ys=[],line=(a,b,col)=>{const l=document.createElementNS(NS,"line");for(const[k,v]of[["x1",a.x],["y1",a.y],["x2",b.x],["y2",b.y],["stroke",col]])l.setAttribute(k,v);S.append(l);xs.push(a.x,b.x);ys.push(a.y,b.y)};
+  for(const m of d.b)if(d.j[m.a]&&d.j[m.b])line(d.j[m.a],d.j[m.b],COL[m.mat]||"#fff");for(const j of d.j)if(j.pier)line(j,{x:j.x,y:j.y+4},"#d8d3c8");
+  const x=Math.min(...xs),y=Math.min(...ys);S.setAttribute("viewBox",[x-1,y-1,Math.max(...xs)-x+2,Math.max(...ys)-y+2].join(" "));S.setAttribute("aria-hidden","true");return S};
+ const button=(t,f)=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>f(b);return b};
+ function fill(){const all=read();list.textContent="";$("#saveit").disabled=!beams.some(m=>m.mat!=="deck")&&!joints.some(j=>j.pier);
+  for(const it of[...all].reverse()){const c=document.createElement("div"),n=document.createElement("b"),i=document.createElement("small"),r=document.createElement("div");c.className="card";r.className="row";n.textContent=it.name||"Bridge "+it.n;i.textContent=money(it.cost)+" · "+it.pieces+(it.pieces===1?" piece":" pieces");
+   r.append(button("Load",()=>{const v=unpack(it.data);if(!v){msg.textContent=n.textContent+" no longer fits this map.";return}if(sim)return;cancel();clipDrop();save();joints=v.joints;beams=v.beams;redo();show(false)}),
+    button("Delete",b=>{if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="Tap again to delete";return}if(write(read().filter(o=>o.n!==it.n))){msg.textContent=n.textContent+" deleted.";fill()}}));
+   try{c.append(picture(it.data))}catch{}c.append(n,i,r);list.append(c)}
+  if(!all.length&&!msg.textContent)msg.textContent="Nothing saved on this map yet."}
+ const show=o=>{P.hidden=!o;$("#savesb").setAttribute("aria-expanded",o);if(o){cancel();msg.textContent="";fill();$("#savename").focus()}};
+ $("#saveit").onclick=()=>{const all=read(),n=all.reduce((m,o)=>Math.max(m,o.n),0)+1;const box=$("#savename"),name=box.value.trim()||"Bridge "+n;if(write([...all,{n,name,cost:cost(),pieces:pieces(),data:pack()}])){box.value="";msg.textContent="Saved: "+name;fill()}};
+ /* typing a name must not set off the game's own keys */
+ $("#savename").onkeydown=e=>{if(e.key==="Escape")return;e.stopPropagation();if(e.key==="Enter"&&!$("#saveit").disabled)$("#saveit").click()};
+ $("#savesb").onclick=()=>show(P.hidden);$("#savex").onclick=()=>show(false);$("#go").addEventListener("click",()=>show(false));addEventListener("keydown",e=>{if(e.key==="Escape")show(false)})}
 /* the grid switch. Spacing is always 1 m */
 {const show=()=>{$("#gridb").setAttribute("aria-checked",showGrid);$("#gridv").textContent=showGrid?"On":"Off";try{localStorage.setItem("hc-grid",showGrid?"1":"0")}catch{}redo()};
  try{const v=localStorage.getItem("hc-grid");if(v)showGrid=!(v==="0"||v.startsWith("[false"))}catch{}
